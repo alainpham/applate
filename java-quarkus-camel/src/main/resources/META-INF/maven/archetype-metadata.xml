@@ -16,7 +16,7 @@
       <defaultValue>3.16.0</defaultValue>
     </requiredProperty>
     <requiredProperty key="quarkus-version">
-      <defaultValue>3.40.1.1</defaultValue>
+      <defaultValue>3.40.1.2</defaultValue>
     </requiredProperty>
     
     <requiredProperty key="surefire-plugin-version">
@@ -27,7 +27,7 @@
       <defaultValue>17.0.21_9-jre</defaultValue>
     </requiredProperty>
     <requiredProperty key="exec-maven-plugin-version">
-      <defaultValue>3.6.4</defaultValue>
+      <defaultValue>3.7.0</defaultValue>
     </requiredProperty>
     <!-- build vars -->
     <requiredProperty key="otlp-endpoint">

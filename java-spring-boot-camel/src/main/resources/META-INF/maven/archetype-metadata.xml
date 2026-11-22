@@ -15,10 +15,10 @@
       <defaultValue>4.23.0</defaultValue>
     </requiredProperty>
     <requiredProperty key="spring-boot-version">
-      <defaultValue>4.1.2</defaultValue>
+      <defaultValue>4.1.3</defaultValue>
     </requiredProperty>
     <requiredProperty key="swagger-codegen-version">
-      <defaultValue>3.0.84</defaultValue>
+      <defaultValue>3.0.85</defaultValue>
     </requiredProperty>
     <requiredProperty key="cxf-codegen-plugin-version">
       <defaultValue>4.2.0</defaultValue>
@@ -42,13 +42,13 @@
       <defaultValue>25.0.5_8-jre</defaultValue>
     </requiredProperty>
     <requiredProperty key="opentelemetry-version">
-      <defaultValue>2.33.1</defaultValue>
+      <defaultValue>2.34.0</defaultValue>
     </requiredProperty>
     <requiredProperty key="springdoc-openapi-version">
       <defaultValue>3.2.0</defaultValue>
     </requiredProperty>
     <requiredProperty key="exec-maven-plugin-version">
-      <defaultValue>3.6.4</defaultValue>
+      <defaultValue>3.7.0</defaultValue>
     </requiredProperty>
     
     <!-- app vars -->

@@ -25,7 +25,7 @@
       <defaultValue>3.5.1</defaultValue>
     </requiredProperty>
     <requiredProperty key="camel-version">
-      <defaultValue>4.22.1</defaultValue>
+      <defaultValue>4.23.0</defaultValue>
     </requiredProperty>
     <requiredProperty key="logback-version">
       <defaultValue>1.5.38</defaultValue>
@@ -34,10 +34,10 @@
       <defaultValue>17.0.21_9-jre</defaultValue>
     </requiredProperty>
     <requiredProperty key="opentelemetry-version">
-      <defaultValue>2.33.1</defaultValue>
+      <defaultValue>2.34.0</defaultValue>
     </requiredProperty>
     <requiredProperty key="exec-maven-plugin-version">
-      <defaultValue>3.6.4</defaultValue>
+      <defaultValue>3.7.0</defaultValue>
     </requiredProperty>
 
     <!-- build vars -->
