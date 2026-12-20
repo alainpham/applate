@@ -3,6 +3,7 @@ extends Node3D
 const SNOWBALL := preload("res://entities/snowball/snowball.tscn")
 const THROW_SPEED := 24.0
 const THROW_DELAY := 0.38
+const THROW_RELEASE_DELAY := 0.25
 
 @onready var player: CharacterBody3D = $Player
 @onready var camera: Camera3D = $Player/CameraPivot/SpringArm3D/Camera3D
@@ -12,6 +13,7 @@ const THROW_DELAY := 0.38
 var score := 0
 var cooldown := 0.0
 var throw_requested := false
+var throw_release_remaining := -1.0
 var targets: Array[Node] = []
 
 func _ready() -> void:
@@ -30,14 +32,25 @@ func _input(event: InputEvent) -> void:
 
 func _physics_process(delta: float) -> void:
 	cooldown = maxf(0.0, cooldown - delta)
+	if throw_release_remaining >= 0.0:
+		throw_release_remaining -= delta
+		if throw_release_remaining <= 0.0:
+			throw_release_remaining = -1.0
+			spawn_snowball()
 	snowfall.position = player.position + Vector3(0, 9, 0)
 	if throw_requested:
 		throw_requested = false
 		if cooldown <= 0.0:
 			throw_snowball()
 
-func throw_snowball() -> CharacterBody3D:
+func throw_snowball() -> void:
 	cooldown = THROW_DELAY
+	player.play_throw_animation()
+	throw_release_remaining = THROW_RELEASE_DELAY
+	var direction := camera.project_ray_normal(get_viewport().get_visible_rect().size * 0.5)
+	player.get_node("Visual").rotation.y = atan2(-direction.x, -direction.z)
+
+func spawn_snowball() -> CharacterBody3D:
 	var screen_center := get_viewport().get_visible_rect().size * 0.5
 	var origin := camera.project_ray_origin(screen_center)
 	var direction := camera.project_ray_normal(screen_center)
@@ -73,4 +86,5 @@ func reset_range() -> void:
 	score = 0
 	cooldown = 0.0
 	throw_requested = false
+	throw_release_remaining = -1.0
 	update_score()
