@@ -1,0 +1,99 @@
+[gd_scene format=3 uid="uid://x1j6njsudivx"]
+
+[ext_resource type="Script" uid="uid://ddwa8chkmqxu1" path="res://entities/snowball-target/snow-target.gd" id="1"]
+
+[sub_resource type="PhysicsMaterial" id="Physics"]
+friction = 0.85
+
+[sub_resource type="StandardMaterial3D" id="Wood"]
+albedo_color = Color(0.28, 0.16, 0.11, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="BoardMesh"]
+material = SubResource("Wood")
+size = Vector3(1.5, 1.5, 0.18)
+
+[sub_resource type="BoxShape3D" id="BoardShape"]
+size = Vector3(1.5, 1.5, 0.18)
+
+[sub_resource type="BoxMesh" id="PostMesh"]
+material = SubResource("Wood")
+size = Vector3(0.16, 1.4, 0.16)
+
+[sub_resource type="BoxShape3D" id="PostShape"]
+size = Vector3(0.16, 1.4, 0.16)
+
+[sub_resource type="StandardMaterial3D" id="White"]
+albedo_color = Color(0.97, 0.96, 0.88, 1)
+roughness = 0.9
+
+[sub_resource type="CylinderMesh" id="OuterRing"]
+material = SubResource("White")
+top_radius = 0.69
+bottom_radius = 0.69
+height = 0.025
+radial_segments = 32
+
+[sub_resource type="StandardMaterial3D" id="Red"]
+albedo_color = Color(0.77, 0.07, 0.11, 1)
+roughness = 0.85
+
+[sub_resource type="CylinderMesh" id="RedRing"]
+material = SubResource("Red")
+top_radius = 0.52
+bottom_radius = 0.52
+height = 0.025
+radial_segments = 32
+
+[sub_resource type="CylinderMesh" id="WhiteRing"]
+material = SubResource("White")
+top_radius = 0.35
+bottom_radius = 0.35
+height = 0.025
+radial_segments = 32
+
+[sub_resource type="CylinderMesh" id="Bullseye"]
+material = SubResource("Red")
+top_radius = 0.17
+bottom_radius = 0.17
+height = 0.025
+radial_segments = 24
+
+[node name="SnowTarget" type="RigidBody3D" unique_id=1829220993 groups=["snow_targets"]]
+mass = 1.2
+physics_material_override = SubResource("Physics")
+freeze = true
+angular_damp = 0.6
+script = ExtResource("1")
+
+[node name="Board" type="MeshInstance3D" parent="." unique_id=574015385]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+mesh = SubResource("BoardMesh")
+
+[node name="BoardCollision" type="CollisionShape3D" parent="." unique_id=1838073673]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+shape = SubResource("BoardShape")
+
+[node name="Post" type="MeshInstance3D" parent="." unique_id=337057949]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
+mesh = SubResource("PostMesh")
+
+[node name="PostCollision" type="CollisionShape3D" parent="." unique_id=798731957]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
+shape = SubResource("PostShape")
+
+[node name="OuterRing" type="MeshInstance3D" parent="." unique_id=1934711005]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.55, 0.11)
+mesh = SubResource("OuterRing")
+
+[node name="RedRing" type="MeshInstance3D" parent="." unique_id=195624252]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.55, 0.137)
+mesh = SubResource("RedRing")
+
+[node name="WhiteRing" type="MeshInstance3D" parent="." unique_id=73681618]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.55, 0.164)
+mesh = SubResource("WhiteRing")
+
+[node name="Bullseye" type="MeshInstance3D" parent="." unique_id=570293286]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.55, 0.191)
+mesh = SubResource("Bullseye")

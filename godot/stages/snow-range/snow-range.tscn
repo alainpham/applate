@@ -1,0 +1,725 @@
+[gd_scene format=3 uid="uid://bqxyw3hmi0b51"]
+
+[ext_resource type="Script" uid="uid://c0hcqnwwrnhd3" path="res://stages/snow-range/snow-range.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://b7mouewud6vii" path="res://entities/player/player.tscn" id="2"]
+[ext_resource type="Environment" uid="uid://gb3slgw1dkgs" path="res://stages/main-env.tres" id="2_glyla"]
+[ext_resource type="PackedScene" path="res://entities/snowball-target/snow-target.tscn" id="3"]
+
+[sub_resource type="StandardMaterial3D" id="Snow"]
+albedo_color = Color(0.88, 0.94, 0.97, 1)
+roughness = 0.95
+
+[sub_resource type="BoxMesh" id="GroundMesh"]
+material = SubResource("Snow")
+size = Vector3(64, 1, 64)
+
+[sub_resource type="BoxShape3D" id="GroundShape"]
+size = Vector3(64, 1, 64)
+
+[sub_resource type="SphereMesh" id="Snowbank"]
+material = SubResource("Snow")
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="Wood"]
+albedo_color = Color(0.27, 0.17, 0.13, 1)
+roughness = 0.95
+
+[sub_resource type="CylinderMesh" id="Trunk"]
+material = SubResource("Wood")
+top_radius = 0.19
+bottom_radius = 0.25
+radial_segments = 7
+
+[sub_resource type="StandardMaterial3D" id="Pine"]
+albedo_color = Color(0.06, 0.22, 0.21, 1)
+roughness = 0.95
+
+[sub_resource type="CylinderMesh" id="Branches"]
+material = SubResource("Pine")
+top_radius = 0.0
+bottom_radius = 1.8
+height = 3.2
+radial_segments = 7
+
+[sub_resource type="CylinderMesh" id="SnowCap"]
+material = SubResource("Snow")
+top_radius = 0.0
+bottom_radius = 1.42
+height = 2.5
+radial_segments = 7
+
+[sub_resource type="BoxMesh" id="FenceMesh"]
+material = SubResource("Wood")
+
+[sub_resource type="BoxShape3D" id="FenceShape"]
+
+[sub_resource type="StandardMaterial3D" id="Ice"]
+albedo_color = Color(0.38, 0.65, 0.75, 1)
+roughness = 0.65
+
+[sub_resource type="StandardMaterial3D" id="FlakeMaterial"]
+shading_mode = 0
+albedo_color = Color(0.88, 0.95, 1, 1)
+
+[sub_resource type="SphereMesh" id="Flake"]
+material = SubResource("FlakeMaterial")
+radius = 0.025
+height = 0.05
+radial_segments = 4
+rings = 2
+
+[sub_resource type="StyleBoxFlat" id="PanelStyle"]
+bg_color = Color(0.035, 0.085, 0.12, 0.9)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[node name="SnowRange" type="Node3D" unique_id=711909609]
+script = ExtResource("1")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=434687066]
+environment = ExtResource("2_glyla")
+
+[node name="WinterSun" type="DirectionalLight3D" parent="." unique_id=259666138]
+transform = Transform3D(0.88294756, 0.2890356, -0.36994866, 0, 0.7880108, 0.6156615, 0.46947157, -0.5435968, 0.6957722, 0, 0, 0)
+light_color = Color(1, 0.95, 0.86, 1)
+light_energy = 0.85
+shadow_enabled = true
+directional_shadow_max_distance = 90.0
+
+[node name="SnowGround" type="StaticBody3D" parent="." unique_id=108427757]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="SnowGround" unique_id=4789708]
+mesh = SubResource("GroundMesh")
+
+[node name="Collision" type="CollisionShape3D" parent="SnowGround" unique_id=778850766]
+shape = SubResource("GroundShape")
+
+[node name="Scenery" type="Node3D" parent="." unique_id=1007345899]
+
+[node name="Snowbank1" type="MeshInstance3D" parent="Scenery" unique_id=601951400]
+transform = Transform3D(7, 0, 0, 0, 3.5, 0, 0, 0, 6, -23, 0, -21)
+mesh = SubResource("Snowbank")
+
+[node name="Snowbank2" type="MeshInstance3D" parent="Scenery" unique_id=1279049557]
+transform = Transform3D(7, 0, 0, 0, 3.5, 0, 0, 0, 6, -12, 0, -25)
+mesh = SubResource("Snowbank")
+
+[node name="Snowbank3" type="MeshInstance3D" parent="Scenery" unique_id=180615553]
+transform = Transform3D(7, 0, 0, 0, 3.5, 0, 0, 0, 6, 0, 0, -26)
+mesh = SubResource("Snowbank")
+
+[node name="Snowbank4" type="MeshInstance3D" parent="Scenery" unique_id=2029523674]
+transform = Transform3D(7, 0, 0, 0, 3.5, 0, 0, 0, 6, 15, 0, -25)
+mesh = SubResource("Snowbank")
+
+[node name="Snowbank5" type="MeshInstance3D" parent="Scenery" unique_id=59287431]
+transform = Transform3D(7, 0, 0, 0, 3.5, 0, 0, 0, 6, 24, 0, -17)
+mesh = SubResource("Snowbank")
+
+[node name="Snowbank6" type="MeshInstance3D" parent="Scenery" unique_id=551812276]
+transform = Transform3D(7, 0, 0, 0, 3.5, 0, 0, 0, 6, 25, 0, -4)
+mesh = SubResource("Snowbank")
+
+[node name="Snowbank7" type="MeshInstance3D" parent="Scenery" unique_id=56210563]
+transform = Transform3D(7, 0, 0, 0, 3.5, 0, 0, 0, 6, 24, 0, 12)
+mesh = SubResource("Snowbank")
+
+[node name="Snowbank8" type="MeshInstance3D" parent="Scenery" unique_id=1059376960]
+transform = Transform3D(7, 0, 0, 0, 3.5, 0, 0, 0, 6, -25, 0, 13)
+mesh = SubResource("Snowbank")
+
+[node name="Snowbank9" type="MeshInstance3D" parent="Scenery" unique_id=1069284473]
+transform = Transform3D(7, 0, 0, 0, 3.5, 0, 0, 0, 6, -25, 0, 0)
+mesh = SubResource("Snowbank")
+
+[node name="Snowbank10" type="MeshInstance3D" parent="Scenery" unique_id=1139322866]
+transform = Transform3D(7, 0, 0, 0, 3.5, 0, 0, 0, 6, -25, 0, -11)
+mesh = SubResource("Snowbank")
+
+[node name="Snowbank11" type="MeshInstance3D" parent="Scenery" unique_id=593845592]
+transform = Transform3D(7, 0, 0, 0, 3.5, 0, 0, 0, 6, 14, 0, 24)
+mesh = SubResource("Snowbank")
+
+[node name="Snowbank12" type="MeshInstance3D" parent="Scenery" unique_id=1211180987]
+transform = Transform3D(7, 0, 0, 0, 3.5, 0, 0, 0, 6, -12, 0, 25)
+mesh = SubResource("Snowbank")
+
+[node name="Pine1" type="Node3D" parent="Scenery" unique_id=1296608769]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 0, -18)
+
+[node name="Trunk" type="MeshInstance3D" parent="Scenery/Pine1" unique_id=1408517921]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("Trunk")
+
+[node name="Branches0" type="MeshInstance3D" parent="Scenery/Pine1" unique_id=704220571]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
+mesh = SubResource("Branches")
+
+[node name="SnowCap0" type="MeshInstance3D" parent="Scenery/Pine1" unique_id=1587775243]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0)
+mesh = SubResource("SnowCap")
+
+[node name="Branches1" type="MeshInstance3D" parent="Scenery/Pine1" unique_id=2043303007]
+transform = Transform3D(0.78, 0, 0, 0, 0.78, 0, 0, 0, 0.78, 0, 3.45, 0)
+mesh = SubResource("Branches")
+
+[node name="SnowCap1" type="MeshInstance3D" parent="Scenery/Pine1" unique_id=1061415302]
+transform = Transform3D(0.78, 0, 0, 0, 0.78, 0, 0, 0, 0.78, 0, 3.85, 0)
+mesh = SubResource("SnowCap")
+
+[node name="Branches2" type="MeshInstance3D" parent="Scenery/Pine1" unique_id=1025513224]
+transform = Transform3D(0.56, 0, 0, 0, 0.56, 0, 0, 0, 0.56, 0, 4.7, 0)
+mesh = SubResource("Branches")
+
+[node name="SnowCap2" type="MeshInstance3D" parent="Scenery/Pine1" unique_id=1873174607]
+transform = Transform3D(0.56, 0, 0, 0, 0.56, 0, 0, 0, 0.56, 0, 5.1, 0)
+mesh = SubResource("SnowCap")
+
+[node name="Pine2" type="Node3D" parent="Scenery" unique_id=1850080759]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 0, -22)
+
+[node name="Trunk" type="MeshInstance3D" parent="Scenery/Pine2" unique_id=1242654638]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("Trunk")
+
+[node name="Branches0" type="MeshInstance3D" parent="Scenery/Pine2" unique_id=1283270113]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
+mesh = SubResource("Branches")
+
+[node name="SnowCap0" type="MeshInstance3D" parent="Scenery/Pine2" unique_id=996107980]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0)
+mesh = SubResource("SnowCap")
+
+[node name="Branches1" type="MeshInstance3D" parent="Scenery/Pine2" unique_id=1874117935]
+transform = Transform3D(0.78, 0, 0, 0, 0.78, 0, 0, 0, 0.78, 0, 3.45, 0)
+mesh = SubResource("Branches")
+
+[node name="SnowCap1" type="MeshInstance3D" parent="Scenery/Pine2" unique_id=1077313104]
+transform = Transform3D(0.78, 0, 0, 0, 0.78, 0, 0, 0, 0.78, 0, 3.85, 0)
+mesh = SubResource("SnowCap")
+
+[node name="Branches2" type="MeshInstance3D" parent="Scenery/Pine2" unique_id=949659461]
+transform = Transform3D(0.56, 0, 0, 0, 0.56, 0, 0, 0, 0.56, 0, 4.7, 0)
+mesh = SubResource("Branches")
+
+[node name="SnowCap2" type="MeshInstance3D" parent="Scenery/Pine2" unique_id=80669466]
+transform = Transform3D(0.56, 0, 0, 0, 0.56, 0, 0, 0, 0.56, 0, 5.1, 0)
+mesh = SubResource("SnowCap")
+
+[node name="Pine3" type="Node3D" parent="Scenery" unique_id=1475827943]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -24)
+
+[node name="Trunk" type="MeshInstance3D" parent="Scenery/Pine3" unique_id=861422049]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("Trunk")
+
+[node name="Branches0" type="MeshInstance3D" parent="Scenery/Pine3" unique_id=106350562]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
+mesh = SubResource("Branches")
+
+[node name="SnowCap0" type="MeshInstance3D" parent="Scenery/Pine3" unique_id=1984544275]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0)
+mesh = SubResource("SnowCap")
+
+[node name="Branches1" type="MeshInstance3D" parent="Scenery/Pine3" unique_id=592713099]
+transform = Transform3D(0.78, 0, 0, 0, 0.78, 0, 0, 0, 0.78, 0, 3.45, 0)
+mesh = SubResource("Branches")
+
+[node name="SnowCap1" type="MeshInstance3D" parent="Scenery/Pine3" unique_id=1529828487]
+transform = Transform3D(0.78, 0, 0, 0, 0.78, 0, 0, 0, 0.78, 0, 3.85, 0)
+mesh = SubResource("SnowCap")
+
+[node name="Branches2" type="MeshInstance3D" parent="Scenery/Pine3" unique_id=557682177]
+transform = Transform3D(0.56, 0, 0, 0, 0.56, 0, 0, 0, 0.56, 0, 4.7, 0)
+mesh = SubResource("Branches")
+
+[node name="SnowCap2" type="MeshInstance3D" parent="Scenery/Pine3" unique_id=1733504520]
+transform = Transform3D(0.56, 0, 0, 0, 0.56, 0, 0, 0, 0.56, 0, 5.1, 0)
+mesh = SubResource("SnowCap")
+
+[node name="Pine4" type="Node3D" parent="Scenery" unique_id=1197737213]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, -23)
+
+[node name="Trunk" type="MeshInstance3D" parent="Scenery/Pine4" unique_id=1248204504]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("Trunk")
+
+[node name="Branches0" type="MeshInstance3D" parent="Scenery/Pine4" unique_id=1296485408]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
+mesh = SubResource("Branches")
+
+[node name="SnowCap0" type="MeshInstance3D" parent="Scenery/Pine4" unique_id=1620964034]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0)
+mesh = SubResource("SnowCap")
+
+[node name="Branches1" type="MeshInstance3D" parent="Scenery/Pine4" unique_id=810334152]
+transform = Transform3D(0.78, 0, 0, 0, 0.78, 0, 0, 0, 0.78, 0, 3.45, 0)
+mesh = SubResource("Branches")
+
+[node name="SnowCap1" type="MeshInstance3D" parent="Scenery/Pine4" unique_id=278598408]
+transform = Transform3D(0.78, 0, 0, 0, 0.78, 0, 0, 0, 0.78, 0, 3.85, 0)
+mesh = SubResource("SnowCap")
+
+[node name="Branches2" type="MeshInstance3D" parent="Scenery/Pine4" unique_id=138913595]
+transform = Transform3D(0.56, 0, 0, 0, 0.56, 0, 0, 0, 0.56, 0, 4.7, 0)
+mesh = SubResource("Branches")
+
+[node name="SnowCap2" type="MeshInstance3D" parent="Scenery/Pine4" unique_id=358443173]
+transform = Transform3D(0.56, 0, 0, 0, 0.56, 0, 0, 0, 0.56, 0, 5.1, 0)
+mesh = SubResource("SnowCap")
+
+[node name="Pine5" type="Node3D" parent="Scenery" unique_id=1827179402]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, -20)
+
+[node name="Trunk" type="MeshInstance3D" parent="Scenery/Pine5" unique_id=996646274]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("Trunk")
+
+[node name="Branches0" type="MeshInstance3D" parent="Scenery/Pine5" unique_id=277647335]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
+mesh = SubResource("Branches")
+
+[node name="SnowCap0" type="MeshInstance3D" parent="Scenery/Pine5" unique_id=115652780]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0)
+mesh = SubResource("SnowCap")
+
+[node name="Branches1" type="MeshInstance3D" parent="Scenery/Pine5" unique_id=385180857]
+transform = Transform3D(0.78, 0, 0, 0, 0.78, 0, 0, 0, 0.78, 0, 3.45, 0)
+mesh = SubResource("Branches")
+
+[node name="SnowCap1" type="MeshInstance3D" parent="Scenery/Pine5" unique_id=1321964498]
+transform = Transform3D(0.78, 0, 0, 0, 0.78, 0, 0, 0, 0.78, 0, 3.85, 0)
+mesh = SubResource("SnowCap")
+
+[node name="Branches2" type="MeshInstance3D" parent="Scenery/Pine5" unique_id=798183384]
+transform = Transform3D(0.56, 0, 0, 0, 0.56, 0, 0, 0, 0.56, 0, 4.7, 0)
+mesh = SubResource("Branches")
+
+[node name="SnowCap2" type="MeshInstance3D" parent="Scenery/Pine5" unique_id=646458596]
+transform = Transform3D(0.56, 0, 0, 0, 0.56, 0, 0, 0, 0.56, 0, 5.1, 0)
+mesh = SubResource("SnowCap")
+
+[node name="Pine6" type="Node3D" parent="Scenery" unique_id=919358569]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 0, -12)
+
+[node name="Trunk" type="MeshInstance3D" parent="Scenery/Pine6" unique_id=915700216]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("Trunk")
+
+[node name="Branches0" type="MeshInstance3D" parent="Scenery/Pine6" unique_id=655438292]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
+mesh = SubResource("Branches")
+
+[node name="SnowCap0" type="MeshInstance3D" parent="Scenery/Pine6" unique_id=2030279180]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0)
+mesh = SubResource("SnowCap")
+
+[node name="Branches1" type="MeshInstance3D" parent="Scenery/Pine6" unique_id=1654988195]
+transform = Transform3D(0.78, 0, 0, 0, 0.78, 0, 0, 0, 0.78, 0, 3.45, 0)
+mesh = SubResource("Branches")
+
+[node name="SnowCap1" type="MeshInstance3D" parent="Scenery/Pine6" unique_id=936027639]
+transform = Transform3D(0.78, 0, 0, 0, 0.78, 0, 0, 0, 0.78, 0, 3.85, 0)
+mesh = SubResource("SnowCap")
+
+[node name="Branches2" type="MeshInstance3D" parent="Scenery/Pine6" unique_id=2110708061]
+transform = Transform3D(0.56, 0, 0, 0, 0.56, 0, 0, 0, 0.56, 0, 4.7, 0)
+mesh = SubResource("Branches")
+
+[node name="SnowCap2" type="MeshInstance3D" parent="Scenery/Pine6" unique_id=56068735]
+transform = Transform3D(0.56, 0, 0, 0, 0.56, 0, 0, 0, 0.56, 0, 5.1, 0)
+mesh = SubResource("SnowCap")
+
+[node name="Pine7" type="Node3D" parent="Scenery" unique_id=2116507441]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 0, 1)
+
+[node name="Trunk" type="MeshInstance3D" parent="Scenery/Pine7" unique_id=1413088379]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("Trunk")
+
+[node name="Branches0" type="MeshInstance3D" parent="Scenery/Pine7" unique_id=555206391]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
+mesh = SubResource("Branches")
+
+[node name="SnowCap0" type="MeshInstance3D" parent="Scenery/Pine7" unique_id=355447206]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0)
+mesh = SubResource("SnowCap")
+
+[node name="Branches1" type="MeshInstance3D" parent="Scenery/Pine7" unique_id=1999797956]
+transform = Transform3D(0.78, 0, 0, 0, 0.78, 0, 0, 0, 0.78, 0, 3.45, 0)
+mesh = SubResource("Branches")
+
+[node name="SnowCap1" type="MeshInstance3D" parent="Scenery/Pine7" unique_id=728601952]
+transform = Transform3D(0.78, 0, 0, 0, 0.78, 0, 0, 0, 0.78, 0, 3.85, 0)
+mesh = SubResource("SnowCap")
+
+[node name="Branches2" type="MeshInstance3D" parent="Scenery/Pine7" unique_id=864898734]
+transform = Transform3D(0.56, 0, 0, 0, 0.56, 0, 0, 0, 0.56, 0, 4.7, 0)
+mesh = SubResource("Branches")
+
+[node name="SnowCap2" type="MeshInstance3D" parent="Scenery/Pine7" unique_id=1073000071]
+transform = Transform3D(0.56, 0, 0, 0, 0.56, 0, 0, 0, 0.56, 0, 5.1, 0)
+mesh = SubResource("SnowCap")
+
+[node name="Pine8" type="Node3D" parent="Scenery" unique_id=1779737523]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 13)
+
+[node name="Trunk" type="MeshInstance3D" parent="Scenery/Pine8" unique_id=1367012016]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("Trunk")
+
+[node name="Branches0" type="MeshInstance3D" parent="Scenery/Pine8" unique_id=1461192097]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
+mesh = SubResource("Branches")
+
+[node name="SnowCap0" type="MeshInstance3D" parent="Scenery/Pine8" unique_id=834692664]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0)
+mesh = SubResource("SnowCap")
+
+[node name="Branches1" type="MeshInstance3D" parent="Scenery/Pine8" unique_id=1185625557]
+transform = Transform3D(0.78, 0, 0, 0, 0.78, 0, 0, 0, 0.78, 0, 3.45, 0)
+mesh = SubResource("Branches")
+
+[node name="SnowCap1" type="MeshInstance3D" parent="Scenery/Pine8" unique_id=175583113]
+transform = Transform3D(0.78, 0, 0, 0, 0.78, 0, 0, 0, 0.78, 0, 3.85, 0)
+mesh = SubResource("SnowCap")
+
+[node name="Branches2" type="MeshInstance3D" parent="Scenery/Pine8" unique_id=2083878452]
+transform = Transform3D(0.56, 0, 0, 0, 0.56, 0, 0, 0, 0.56, 0, 4.7, 0)
+mesh = SubResource("Branches")
+
+[node name="SnowCap2" type="MeshInstance3D" parent="Scenery/Pine8" unique_id=1079599589]
+transform = Transform3D(0.56, 0, 0, 0, 0.56, 0, 0, 0, 0.56, 0, 5.1, 0)
+mesh = SubResource("SnowCap")
+
+[node name="Pine9" type="Node3D" parent="Scenery" unique_id=1875080183]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 0, 12)
+
+[node name="Trunk" type="MeshInstance3D" parent="Scenery/Pine9" unique_id=1221083281]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("Trunk")
+
+[node name="Branches0" type="MeshInstance3D" parent="Scenery/Pine9" unique_id=830842119]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
+mesh = SubResource("Branches")
+
+[node name="SnowCap0" type="MeshInstance3D" parent="Scenery/Pine9" unique_id=547541772]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0)
+mesh = SubResource("SnowCap")
+
+[node name="Branches1" type="MeshInstance3D" parent="Scenery/Pine9" unique_id=1420635154]
+transform = Transform3D(0.78, 0, 0, 0, 0.78, 0, 0, 0, 0.78, 0, 3.45, 0)
+mesh = SubResource("Branches")
+
+[node name="SnowCap1" type="MeshInstance3D" parent="Scenery/Pine9" unique_id=1774461669]
+transform = Transform3D(0.78, 0, 0, 0, 0.78, 0, 0, 0, 0.78, 0, 3.85, 0)
+mesh = SubResource("SnowCap")
+
+[node name="Branches2" type="MeshInstance3D" parent="Scenery/Pine9" unique_id=1418742756]
+transform = Transform3D(0.56, 0, 0, 0, 0.56, 0, 0, 0, 0.56, 0, 4.7, 0)
+mesh = SubResource("Branches")
+
+[node name="SnowCap2" type="MeshInstance3D" parent="Scenery/Pine9" unique_id=690066254]
+transform = Transform3D(0.56, 0, 0, 0, 0.56, 0, 0, 0, 0.56, 0, 5.1, 0)
+mesh = SubResource("SnowCap")
+
+[node name="Pine10" type="Node3D" parent="Scenery" unique_id=1443171222]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 0, 1)
+
+[node name="Trunk" type="MeshInstance3D" parent="Scenery/Pine10" unique_id=1557075200]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("Trunk")
+
+[node name="Branches0" type="MeshInstance3D" parent="Scenery/Pine10" unique_id=431093676]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
+mesh = SubResource("Branches")
+
+[node name="SnowCap0" type="MeshInstance3D" parent="Scenery/Pine10" unique_id=41940928]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0)
+mesh = SubResource("SnowCap")
+
+[node name="Branches1" type="MeshInstance3D" parent="Scenery/Pine10" unique_id=1712380669]
+transform = Transform3D(0.78, 0, 0, 0, 0.78, 0, 0, 0, 0.78, 0, 3.45, 0)
+mesh = SubResource("Branches")
+
+[node name="SnowCap1" type="MeshInstance3D" parent="Scenery/Pine10" unique_id=646710054]
+transform = Transform3D(0.78, 0, 0, 0, 0.78, 0, 0, 0, 0.78, 0, 3.85, 0)
+mesh = SubResource("SnowCap")
+
+[node name="Branches2" type="MeshInstance3D" parent="Scenery/Pine10" unique_id=456518982]
+transform = Transform3D(0.56, 0, 0, 0, 0.56, 0, 0, 0, 0.56, 0, 4.7, 0)
+mesh = SubResource("Branches")
+
+[node name="SnowCap2" type="MeshInstance3D" parent="Scenery/Pine10" unique_id=1474960859]
+transform = Transform3D(0.56, 0, 0, 0, 0.56, 0, 0, 0, 0.56, 0, 5.1, 0)
+mesh = SubResource("SnowCap")
+
+[node name="Pine11" type="Node3D" parent="Scenery" unique_id=1873857980]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, -10)
+
+[node name="Trunk" type="MeshInstance3D" parent="Scenery/Pine11" unique_id=341628178]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("Trunk")
+
+[node name="Branches0" type="MeshInstance3D" parent="Scenery/Pine11" unique_id=2098737244]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
+mesh = SubResource("Branches")
+
+[node name="SnowCap0" type="MeshInstance3D" parent="Scenery/Pine11" unique_id=10624892]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0)
+mesh = SubResource("SnowCap")
+
+[node name="Branches1" type="MeshInstance3D" parent="Scenery/Pine11" unique_id=409066634]
+transform = Transform3D(0.78, 0, 0, 0, 0.78, 0, 0, 0, 0.78, 0, 3.45, 0)
+mesh = SubResource("Branches")
+
+[node name="SnowCap1" type="MeshInstance3D" parent="Scenery/Pine11" unique_id=1059542487]
+transform = Transform3D(0.78, 0, 0, 0, 0.78, 0, 0, 0, 0.78, 0, 3.85, 0)
+mesh = SubResource("SnowCap")
+
+[node name="Branches2" type="MeshInstance3D" parent="Scenery/Pine11" unique_id=918653909]
+transform = Transform3D(0.56, 0, 0, 0, 0.56, 0, 0, 0, 0.56, 0, 4.7, 0)
+mesh = SubResource("Branches")
+
+[node name="SnowCap2" type="MeshInstance3D" parent="Scenery/Pine11" unique_id=1084040828]
+transform = Transform3D(0.56, 0, 0, 0, 0.56, 0, 0, 0, 0.56, 0, 5.1, 0)
+mesh = SubResource("SnowCap")
+
+[node name="Pine12" type="Node3D" parent="Scenery" unique_id=1537324889]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 0, 21)
+
+[node name="Trunk" type="MeshInstance3D" parent="Scenery/Pine12" unique_id=490358391]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("Trunk")
+
+[node name="Branches0" type="MeshInstance3D" parent="Scenery/Pine12" unique_id=1857217199]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
+mesh = SubResource("Branches")
+
+[node name="SnowCap0" type="MeshInstance3D" parent="Scenery/Pine12" unique_id=1271120887]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0)
+mesh = SubResource("SnowCap")
+
+[node name="Branches1" type="MeshInstance3D" parent="Scenery/Pine12" unique_id=1779275145]
+transform = Transform3D(0.78, 0, 0, 0, 0.78, 0, 0, 0, 0.78, 0, 3.45, 0)
+mesh = SubResource("Branches")
+
+[node name="SnowCap1" type="MeshInstance3D" parent="Scenery/Pine12" unique_id=249490513]
+transform = Transform3D(0.78, 0, 0, 0, 0.78, 0, 0, 0, 0.78, 0, 3.85, 0)
+mesh = SubResource("SnowCap")
+
+[node name="Branches2" type="MeshInstance3D" parent="Scenery/Pine12" unique_id=1833231223]
+transform = Transform3D(0.56, 0, 0, 0, 0.56, 0, 0, 0, 0.56, 0, 4.7, 0)
+mesh = SubResource("Branches")
+
+[node name="SnowCap2" type="MeshInstance3D" parent="Scenery/Pine12" unique_id=1588656660]
+transform = Transform3D(0.56, 0, 0, 0, 0.56, 0, 0, 0, 0.56, 0, 5.1, 0)
+mesh = SubResource("SnowCap")
+
+[node name="Pine13" type="Node3D" parent="Scenery" unique_id=840172232]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0, 20)
+
+[node name="Trunk" type="MeshInstance3D" parent="Scenery/Pine13" unique_id=1243353491]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("Trunk")
+
+[node name="Branches0" type="MeshInstance3D" parent="Scenery/Pine13" unique_id=850609244]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
+mesh = SubResource("Branches")
+
+[node name="SnowCap0" type="MeshInstance3D" parent="Scenery/Pine13" unique_id=1702749568]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0)
+mesh = SubResource("SnowCap")
+
+[node name="Branches1" type="MeshInstance3D" parent="Scenery/Pine13" unique_id=642949677]
+transform = Transform3D(0.78, 0, 0, 0, 0.78, 0, 0, 0, 0.78, 0, 3.45, 0)
+mesh = SubResource("Branches")
+
+[node name="SnowCap1" type="MeshInstance3D" parent="Scenery/Pine13" unique_id=693395670]
+transform = Transform3D(0.78, 0, 0, 0, 0.78, 0, 0, 0, 0.78, 0, 3.85, 0)
+mesh = SubResource("SnowCap")
+
+[node name="Branches2" type="MeshInstance3D" parent="Scenery/Pine13" unique_id=1669872087]
+transform = Transform3D(0.56, 0, 0, 0, 0.56, 0, 0, 0, 0.56, 0, 4.7, 0)
+mesh = SubResource("Branches")
+
+[node name="SnowCap2" type="MeshInstance3D" parent="Scenery/Pine13" unique_id=1307816238]
+transform = Transform3D(0.56, 0, 0, 0, 0.56, 0, 0, 0, 0.56, 0, 5.1, 0)
+mesh = SubResource("SnowCap")
+
+[node name="Boundary0" type="StaticBody3D" parent="Scenery" unique_id=2091765340]
+transform = Transform3D(0.4, 0, 0, 0, 1.3, 0, 0, 0, 60, -30, 0.65, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Scenery/Boundary0" unique_id=851852177]
+mesh = SubResource("FenceMesh")
+
+[node name="Collision" type="CollisionShape3D" parent="Scenery/Boundary0" unique_id=270707851]
+shape = SubResource("FenceShape")
+
+[node name="Boundary1" type="StaticBody3D" parent="Scenery" unique_id=1970800962]
+transform = Transform3D(0.4, 0, 0, 0, 1.3, 0, 0, 0, 60, 30, 0.65, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Scenery/Boundary1" unique_id=1293022141]
+mesh = SubResource("FenceMesh")
+
+[node name="Collision" type="CollisionShape3D" parent="Scenery/Boundary1" unique_id=1545732970]
+shape = SubResource("FenceShape")
+
+[node name="Boundary2" type="StaticBody3D" parent="Scenery" unique_id=1571729964]
+transform = Transform3D(60, 0, 0, 0, 1.3, 0, 0, 0, 0.4, 0, 0.65, -30)
+
+[node name="Mesh" type="MeshInstance3D" parent="Scenery/Boundary2" unique_id=306395516]
+mesh = SubResource("FenceMesh")
+
+[node name="Collision" type="CollisionShape3D" parent="Scenery/Boundary2" unique_id=388547500]
+shape = SubResource("FenceShape")
+
+[node name="Boundary3" type="StaticBody3D" parent="Scenery" unique_id=112864525]
+transform = Transform3D(60, 0, 0, 0, 1.3, 0, 0, 0, 0.4, 0, 0.65, 30)
+
+[node name="Mesh" type="MeshInstance3D" parent="Scenery/Boundary3" unique_id=1822250467]
+mesh = SubResource("FenceMesh")
+
+[node name="Collision" type="CollisionShape3D" parent="Scenery/Boundary3" unique_id=1663058252]
+shape = SubResource("FenceShape")
+
+[node name="Targets" type="Node3D" parent="." unique_id=480505143]
+
+[node name="Target1" parent="Targets" unique_id=317737849 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0.9, -5)
+
+[node name="Target2" parent="Targets" unique_id=79631874 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0.9, -5)
+
+[node name="Target3" parent="Targets" unique_id=999262045 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.9, -5)
+
+[node name="Target4" parent="Targets" unique_id=2127415974 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0.9, -5)
+
+[node name="Target5" parent="Targets" unique_id=621729418 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.9, -5)
+
+[node name="Target6" parent="Targets" unique_id=376285661 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.9, -12)
+
+[node name="Target7" parent="Targets" unique_id=1527460280 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, -12)
+
+[node name="Target8" parent="Targets" unique_id=675129267 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.9, -12)
+
+[node name="RangeSign" type="Label3D" parent="." unique_id=116522316]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.5, -17)
+pixel_size = 0.007
+modulate = Color(0.12, 0.28, 0.36, 1)
+text = "FROSTFALL
+SNOWBALL RANGE"
+font_size = 100
+outline_size = 0
+
+[node name="ThrowLine" type="MeshInstance3D" parent="." unique_id=384260537]
+transform = Transform3D(19, 0, 0, 0, 0.03, 0, 0, 0, 0.12, 0, 0.015, 3)
+material_override = SubResource("Ice")
+mesh = SubResource("FenceMesh")
+
+[node name="Player" parent="." unique_id=639490309 instance=ExtResource("2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 8)
+
+[node name="CameraPivot" parent="Player" index="2" unique_id=1335093108]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 1.5, 0)
+
+[node name="SpringArm3D" parent="Player/CameraPivot" index="0" unique_id=2012290049]
+transform = Transform3D(1, 0, 0, 0, 0.99955004, 0.0299955, 0, -0.0299955, 0.99955004, 0, 0, 0)
+spring_length = 4.5
+
+[node name="Snowfall" type="CPUParticles3D" parent="." unique_id=1839243986]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9, 8)
+amount = 320
+lifetime = 12.0
+preprocess = 8.0
+visibility_aabb = AABB(-16, -18, -16, 32, 24, 32)
+mesh = SubResource("Flake")
+emission_shape = 3
+emission_box_extents = Vector3(13, 1, 13)
+direction = Vector3(0.15, -1, 0.1)
+spread = 15.0
+gravity = Vector3(0, -0.08, 0)
+initial_velocity_min = 0.8
+initial_velocity_max = 1.4
+scale_amount_min = 0.5
+scale_amount_max = 1.4
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=123464438]
+
+[node name="Panel" type="PanelContainer" parent="HUD" unique_id=1658760406]
+offset_left = 24.0
+offset_top = 24.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("PanelStyle")
+
+[node name="Margin" type="MarginContainer" parent="HUD/Panel" unique_id=569413863]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 16
+
+[node name="Info" type="VBoxContainer" parent="HUD/Panel/Margin" unique_id=747294228]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="HUD/Panel/Margin/Info" unique_id=600727891]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "F R O S T F A L L"
+
+[node name="Score" type="Label" parent="HUD/Panel/Margin/Info" unique_id=1983421089]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "0 / 8 TARGETS DOWN"
+
+[node name="Controls" type="Label" parent="HUD/Panel/Margin/Info" unique_id=1297883472]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Left click  ·  Throw snowball
+Mouse  ·  Aim     Wheel  ·  Zoom
+WASD / ZQSD / Arrows  ·  Move
+Shift  ·  Sprint     Space  ·  Jump
+T  ·  Reset targets     R  ·  Reset player
+Esc  ·  Release mouse     Click  ·  Resume"
+
+[node name="Crosshair" type="Label" parent="HUD" unique_id=1727461156]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -12.0
+offset_top = -18.0
+offset_right = 12.0
+offset_bottom = 18.0
+theme_override_colors/font_color = Color(0.1, 0.22, 0.3, 1)
+theme_override_font_sizes/font_size = 28
+text = "+"
+horizontal_alignment = 1
+
+[node name="Status" type="Label" parent="HUD" unique_id=676225316]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -48.0
+offset_bottom = -16.0
+theme_override_colors/font_color = Color(0.05, 0.14, 0.2, 1)
+theme_override_font_sizes/font_size = 20
+text = "Aim at the red targets and click to throw"
+horizontal_alignment = 1
+
+[editable path="Player"]

@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" load_steps=5 format=3]
+
+[ext_resource type="Shader" path="res://common/materials/imphenzia-pixpal/imphenzia-pixpal-shader.tres" id="1"]
+[ext_resource type="Texture2D" path="res://common/materials/imphenzia-pixpal/textures/imphenzia-pixpal-basecolor.png" id="2"]
+[ext_resource type="Texture2D" path="res://common/materials/imphenzia-pixpal/textures/imphenzia-pixpal-attributes.png" id="3"]
+[ext_resource type="Texture2D" path="res://common/materials/imphenzia-pixpal/textures/imphenzia-pixpal-emission.png" id="4"]
+
+[resource]
+resource_name = "ImphenziaPixPal"
+shader = ExtResource("1")
+shader_parameter/BaseColorTexture = ExtResource("2")
+shader_parameter/Attributes = ExtResource("3")
+shader_parameter/Emission = ExtResource("4")
+shader_parameter/EmissionStrength = 20.0

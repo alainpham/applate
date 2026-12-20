@@ -1,0 +1,13 @@
+# Godot's generated import cache and editor state.
+.godot/
+
+# Local build and export output.
+/build/
+/exports/
+
+# Blender's numbered backup files (keep the original .blend files).
+*.blend[0-9]*
+
+# Operating system metadata.
+.DS_Store
+Thumbs.db
