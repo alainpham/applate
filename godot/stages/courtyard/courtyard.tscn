@@ -1,0 +1,45 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://b7mouewud6vii" path="res://entities/player/player.tscn" id="1"]
+[ext_resource type="Script" uid="uid://dqklonsqsqmt6" path="res://stages/courtyard/courtyard.gd" id="2"]
+[ext_resource type="Environment" uid="uid://gb3slgw1dkgs" path="res://stages/main-env.tres" id="2_7iyax"]
+
+[ext_resource type="PackedScene" path="res://stages/stage-menu/stage-menu.tscn" id="StageMenu"]
+
+[sub_resource type="BoxShape3D" id="FloorShape"]
+size = Vector3(40, 1, 40)
+
+[sub_resource type="StandardMaterial3D" id="FloorMaterial"]
+albedo_color = Color(0.24, 0.34, 0.3, 1)
+roughness = 0.95
+
+[sub_resource type="BoxMesh" id="FloorMesh"]
+material = SubResource("FloorMaterial")
+size = Vector3(40, 1, 40)
+
+[node name="Courtyard" type="Node3D" unique_id=1743401333]
+script = ExtResource("2")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1077267303]
+environment = ExtResource("2_7iyax")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=37778412]
+transform = Transform3D(0.8480481, 0.3938068, -0.35458517, 0, 0.66913056, 0.74314487, 0.52991927, -0.63022256, 0.5674549, 0, 0, 0)
+light_color = Color(1, 0.91, 0.76, 1)
+light_energy = 0.5
+shadow_enabled = true
+directional_shadow_max_distance = 65.0
+
+[node name="Ground" type="StaticBody3D" parent="." unique_id=1350083428]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground" unique_id=846410850]
+shape = SubResource("FloorShape")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground" unique_id=472242269]
+mesh = SubResource("FloorMesh")
+
+[node name="Player" parent="." unique_id=401058366 instance=ExtResource("1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.82674265, 2.1249883, 5.4218903)
+
+[node name="StageMenu" parent="." instance=ExtResource("StageMenu")]

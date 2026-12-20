@@ -5,6 +5,8 @@
 [ext_resource type="Environment" uid="uid://gb3slgw1dkgs" path="res://stages/main-env.tres" id="2_glyla"]
 [ext_resource type="PackedScene" path="res://entities/snowball-target/snow-target.tscn" id="3"]
 
+[ext_resource type="PackedScene" path="res://stages/stage-menu/stage-menu.tscn" id="StageMenu"]
+
 [sub_resource type="StandardMaterial3D" id="Snow"]
 albedo_color = Color(0.88, 0.94, 0.97, 1)
 roughness = 0.95
@@ -721,5 +723,7 @@ theme_override_colors/font_color = Color(0.05, 0.14, 0.2, 1)
 theme_override_font_sizes/font_size = 20
 text = "Aim at the red targets and click to throw"
 horizontal_alignment = 1
+
+[node name="StageMenu" parent="." instance=ExtResource("StageMenu")]
 
 [editable path="Player"]

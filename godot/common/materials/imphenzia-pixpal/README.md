@@ -22,6 +22,3 @@ preserved. New `.blend` and `.glb` files need no per-file import script.
 For existing assets, select the source model in Godot and click **Reimport**.
 For assets using a differently named palette material, rename that material
 in Blender or assign this `.tres` in Advanced Import Settings.
-
-`common/character-import.gd` remains a compatible per-file import hook for
-models that already reference it; it assigns this same shared material.

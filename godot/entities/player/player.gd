@@ -21,7 +21,8 @@ func _ready() -> void:
 			if animation_player.has_animation(clip):
 				animation_player.get_animation(clip).loop_mode = Animation.LOOP_LINEAR
 		animation_player.play("Idle")
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	# Browsers require a user gesture before granting pointer lock.
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if OS.has_feature("web") else Input.MOUSE_MODE_CAPTURED
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("release_mouse"):

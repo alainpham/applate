@@ -1,0 +1,9 @@
+# Send only the server configuration and finished Web build to Docker.
+**
+!Dockerfile
+!nginx.conf
+!exports/
+!exports/web/
+!exports/web/**
+**/*.import
+**/.gdignore
