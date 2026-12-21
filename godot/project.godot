@@ -24,7 +24,7 @@ window/stretch/aspect="expand"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/imphenzia-materials/plugin.cfg")
+enabled=PackedStringArray("res://addons/imphenzia-materials/plugin.cfg", "res://addons/preserve-animation-motion/plugin.cfg")
 
 [importer_defaults]
 

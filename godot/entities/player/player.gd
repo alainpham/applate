@@ -1,5 +1,17 @@
 extends CharacterBody3D
 
+# Time in seconds within the imported Blender Jump clip. Update these timestamps
+# if the corresponding poses move when editing the animation in Blender.
+# End of the grounded crouch and leg extension. Physical takeoff happens here.
+const JUMP_EXTENSION_TIME := 0.2
+# Start of the landing recovery. The section from extension to this timestamp
+# stretches to match airtime, then recovery starts when the player touches ground.
+const JUMP_LANDING_TIME := 0.64
+# End of landing recovery. After this timestamp, blend back to Idle or Walk.
+const JUMP_END_TIME := 0.8
+
+enum JumpPhase { NONE, TAKEOFF, AIRBORNE, RECOVERY }
+
 @export var walk_speed: float = 3.2
 @export var sprint_speed: float = 5.8
 @export var jump_speed: float = 6.0
@@ -12,6 +24,11 @@ extends CharacterBody3D
 var animation_player: AnimationPlayer
 var spawn_position: Vector3
 var animation_tree: AnimationTree
+var jump_animation_active := false
+var jump_phase := JumpPhase.NONE
+var jump_phase_elapsed := 0.0
+var jump_airtime := 1.0
+var jump_pose_time := 0.0
 
 func _ready() -> void:
 	spawn_position = global_position
@@ -44,8 +61,25 @@ func _unhandled_input(event: InputEvent) -> void:
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity += get_gravity() * delta
-	elif Input.is_action_just_pressed("jump"):
-		velocity.y = jump_speed
+	if jump_phase == JumpPhase.TAKEOFF:
+		jump_phase_elapsed += delta
+		jump_pose_time = minf(jump_phase_elapsed, JUMP_EXTENSION_TIME)
+		if jump_phase_elapsed >= JUMP_EXTENSION_TIME or is_equal_approx(jump_phase_elapsed, JUMP_EXTENSION_TIME):
+			velocity.y = jump_speed
+			jump_phase = JumpPhase.AIRBORNE
+			jump_phase_elapsed = 0.0
+	elif jump_phase == JumpPhase.AIRBORNE:
+		jump_phase_elapsed += delta
+		jump_pose_time = lerpf(JUMP_EXTENSION_TIME, JUMP_LANDING_TIME, clampf(jump_phase_elapsed / jump_airtime, 0.0, 1.0))
+	elif jump_phase == JumpPhase.RECOVERY:
+		jump_phase_elapsed += delta
+		jump_pose_time = minf(JUMP_LANDING_TIME + jump_phase_elapsed, JUMP_END_TIME)
+		if jump_pose_time >= JUMP_END_TIME:
+			jump_animation_active = false
+			jump_phase = JumpPhase.NONE
+	if is_on_floor() and jump_phase != JumpPhase.TAKEOFF and Input.is_action_just_pressed("jump"):
+		_start_jump_animation(delta)
+	var was_on_floor := is_on_floor()
 	var input := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
 	var direction := pivot.basis * Vector3(input.x, 0.0, input.y)
 	direction.y = 0.0
@@ -53,10 +87,18 @@ func _physics_process(delta: float) -> void:
 	velocity.x = move_toward(velocity.x, direction.x * speed, acceleration * delta)
 	velocity.z = move_toward(velocity.z, direction.z * speed, acceleration * delta)
 	move_and_slide()
+	if is_on_floor() and not was_on_floor and jump_phase == JumpPhase.AIRBORNE:
+		jump_phase = JumpPhase.RECOVERY
+		jump_phase_elapsed = 0.0
+		jump_pose_time = JUMP_LANDING_TIME
 	var horizontal_speed := Vector2(velocity.x, velocity.z).length()
 	if direction.length_squared() > 0.01:
 		model.rotation.y = lerp_angle(model.rotation.y, atan2(-direction.x, -direction.z), 1.0 - exp(-12.0 * delta))
 	if animation_tree:
+		if jump_animation_active:
+			animation_tree.set("parameters/JumpStart/seek_request", jump_pose_time)
+		var jump_blend: float = animation_tree.get("parameters/Airborne/blend_amount")
+		animation_tree.set("parameters/Airborne/blend_amount", move_toward(jump_blend, 1.0 if jump_animation_active else 0.0, delta / (0.05 if jump_animation_active else 0.12)))
 		var walking := horizontal_speed > 0.15 and is_on_floor()
 		var blend: float = animation_tree.get("parameters/Movement/blend_amount")
 		animation_tree.set("parameters/Movement/blend_amount", move_toward(blend, 1.0 if walking else 0.0, delta / 0.18))
@@ -67,12 +109,15 @@ func _physics_process(delta: float) -> void:
 func respawn() -> void:
 	global_position = spawn_position
 	velocity = Vector3.ZERO
+	jump_animation_active = false
+	jump_phase = JumpPhase.NONE
 	if animation_tree:
 		animation_tree.set("parameters/ThrowLayer/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_ABORT)
+		animation_tree.set("parameters/Airborne/blend_amount", 0.0)
 
 func _setup_animation_tree() -> void:
 	var graph := AnimationNodeBlendTree.new()
-	for clip in ["Idle", "Walk", "Throw"]:
+	for clip in ["Idle", "Walk", "Throw", "Jump"]:
 		var node := AnimationNodeAnimation.new()
 		node.animation = clip
 		graph.add_node(clip, node)
@@ -82,6 +127,12 @@ func _setup_animation_tree() -> void:
 	graph.add_node("Movement", AnimationNodeBlend2.new())
 	graph.connect_node("Movement", 0, "Idle")
 	graph.connect_node("Movement", 1, "WalkSpeed")
+	animation_player.get_animation("Jump").loop_mode = Animation.LOOP_NONE
+	graph.add_node("JumpStart", AnimationNodeTimeSeek.new())
+	graph.connect_node("JumpStart", 0, "Jump")
+	graph.add_node("Airborne", AnimationNodeBlend2.new())
+	graph.connect_node("Airborne", 0, "Movement")
+	graph.connect_node("Airborne", 1, "JumpStart")
 	var throw_layer := AnimationNodeOneShot.new()
 	throw_layer.fadein_time = 0.06
 	throw_layer.fadeout_time = 0.15
@@ -95,7 +146,7 @@ func _setup_animation_tree() -> void:
 		if path.get_subname_count() > 0 and String(path.get_subname(0)) in upper_body:
 			throw_layer.set_filter_path(path, true)
 	graph.add_node("ThrowLayer", throw_layer)
-	graph.connect_node("ThrowLayer", 0, "Movement")
+	graph.connect_node("ThrowLayer", 0, "Airborne")
 	graph.connect_node("ThrowLayer", 1, "Throw")
 	graph.connect_node("output", 0, "ThrowLayer")
 	animation_tree = AnimationTree.new()
@@ -107,3 +158,15 @@ func _setup_animation_tree() -> void:
 func play_throw_animation() -> void:
 	if animation_tree:
 		animation_tree.set("parameters/ThrowLayer/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
+
+func _start_jump_animation(physics_delta: float) -> void:
+	if not animation_tree:
+		return
+	jump_animation_active = true
+	jump_phase = JumpPhase.TAKEOFF
+	jump_phase_elapsed = 0.0
+	jump_pose_time = 0.0
+	# Only the airborne part is stretched to match ballistic flight time.
+	var gravity := maxf(-get_gravity().y, 0.001)
+	jump_airtime = maxf(2.0 * jump_speed / gravity + physics_delta, physics_delta)
+	animation_tree.set("parameters/JumpStart/seek_request", 0.0)
