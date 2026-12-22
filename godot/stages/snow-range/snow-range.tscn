@@ -633,10 +633,10 @@ mesh = SubResource("FenceMesh")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 8)
 
 [node name="CameraPivot" parent="Player" index="2" unique_id=1335093108]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 1.5, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 
 [node name="SpringArm3D" parent="Player/CameraPivot" index="0" unique_id=2012290049]
-transform = Transform3D(1, 0, 0, 0, 0.99955004, 0.0299955, 0, -0.0299955, 0.99955004, 0, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 0.99955004, 0.0299955, 0, -0.0299955, 0.99955004, 0.75, 0, 0)
 spring_length = 4.5
 
 [node name="Snowfall" type="CPUParticles3D" parent="." unique_id=1839243986]
@@ -693,7 +693,7 @@ theme_override_font_sizes/font_size = 15
 text = "Left click  ·  Throw snowball
 Mouse  ·  Aim     Wheel  ·  Zoom
 WASD / ZQSD / Arrows  ·  Move
-Shift  ·  Sprint     Space  ·  Jump
+Shift  ·  Walk     Space  ·  Jump     C  ·  Roll
 T  ·  Reset targets     R  ·  Reset player
 Esc  ·  Release mouse     Click  ·  Resume"
 

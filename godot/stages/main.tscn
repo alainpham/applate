@@ -1,6 +1,13 @@
-[gd_scene load_steps=9 format=3 uid="uid://cc28skn5h7aup"]
+[gd_scene format=3 uid="uid://cc28skn5h7aup"]
 
-[ext_resource type="Script" path="res://stages/main.gd" id="1"]
+[ext_resource type="Script" uid="uid://bdguwbgr3dv8w" path="res://stages/main.gd" id="1"]
+
+[sub_resource type="Theme" id="Theme"]
+default_font_size = 18
+Button/colors/font_color = Color(1, 1, 1, 1)
+Button/colors/font_focus_color = Color(1, 1, 1, 1)
+Button/colors/font_hover_color = Color(1, 1, 1, 1)
+Label/colors/font_color = Color(0.9, 0.95, 0.94, 1)
 
 [sub_resource type="StyleBoxFlat" id="Card"]
 bg_color = Color(0.065, 0.12, 0.15, 1)
@@ -11,36 +18,22 @@ border_width_bottom = 1
 border_color = Color(0.17, 0.27, 0.31, 1)
 corner_radius_top_left = 18
 corner_radius_top_right = 18
-corner_radius_bottom_left = 18
 corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
 
 [sub_resource type="StyleBoxFlat" id="GreenButton"]
 bg_color = Color(0.28, 0.59, 0.4, 1)
 corner_radius_top_left = 10
 corner_radius_top_right = 10
-corner_radius_bottom_left = 10
 corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
 
 [sub_resource type="StyleBoxFlat" id="GreenHover"]
 bg_color = Color(0.37, 0.7, 0.49, 1)
 corner_radius_top_left = 10
 corner_radius_top_right = 10
-corner_radius_bottom_left = 10
 corner_radius_bottom_right = 10
-
-[sub_resource type="StyleBoxFlat" id="BlueButton"]
-bg_color = Color(0.22, 0.49, 0.66, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
 corner_radius_bottom_left = 10
-corner_radius_bottom_right = 10
-
-[sub_resource type="StyleBoxFlat" id="BlueHover"]
-bg_color = Color(0.3, 0.61, 0.79, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_left = 10
-corner_radius_bottom_right = 10
 
 [sub_resource type="StyleBoxFlat" id="Focus"]
 bg_color = Color(0, 0, 0, 0)
@@ -51,17 +44,24 @@ border_width_bottom = 3
 border_color = Color(0.84, 0.94, 0.89, 1)
 corner_radius_top_left = 10
 corner_radius_top_right = 10
-corner_radius_bottom_left = 10
 corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
 
-[sub_resource type="Theme" id="Theme"]
-default_font_size = 18
-Label/colors/font_color = Color(0.9, 0.95, 0.94, 1)
-Button/colors/font_color = Color(1, 1, 1, 1)
-Button/colors/font_hover_color = Color(1, 1, 1, 1)
-Button/colors/font_focus_color = Color(1, 1, 1, 1)
+[sub_resource type="StyleBoxFlat" id="BlueButton"]
+bg_color = Color(0.22, 0.49, 0.66, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
 
-[node name="StageSelection" type="Control"]
+[sub_resource type="StyleBoxFlat" id="BlueHover"]
+bg_color = Color(0.3, 0.61, 0.79, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[node name="StageSelection" type="Control" unique_id=383095089]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -71,22 +71,26 @@ grow_vertical = 2
 theme = SubResource("Theme")
 script = ExtResource("1")
 
-[node name="Background" type="ColorRect" parent="."]
+[node name="Background" type="ColorRect" parent="." unique_id=729119323]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-color = Color(0.025, 0.065, 0.085, 1)
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
+color = Color(0.025, 0.065, 0.085, 1)
 
-[node name="Accent" type="ColorRect" parent="."]
+[node name="Accent" type="ColorRect" parent="." unique_id=1650522698]
 layout_mode = 1
+anchors_preset = 10
 anchor_right = 1.0
 offset_bottom = 6.0
-color = Color(0.34, 0.66, 0.51, 1)
+grow_horizontal = 2
 mouse_filter = 2
+color = Color(0.34, 0.66, 0.51, 1)
 
-[node name="Center" type="CenterContainer" parent="."]
+[node name="Center" type="CenterContainer" parent="." unique_id=495311834]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -95,127 +99,131 @@ offset_left = 28.0
 offset_top = 28.0
 offset_right = -28.0
 offset_bottom = -28.0
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="Content" type="VBoxContainer" parent="Center"]
+[node name="Content" type="VBoxContainer" parent="Center" unique_id=1068482373]
 custom_minimum_size = Vector2(840, 0)
 layout_mode = 2
 theme_override_constants/separation = 18
 
-[node name="Eyebrow" type="Label" parent="Center/Content"]
+[node name="Eyebrow" type="Label" parent="Center/Content" unique_id=698406636]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.46, 0.76, 0.63, 1)
 theme_override_font_sizes/font_size = 15
 text = "T H E  P L A Y G R O U N D"
 
-[node name="Title" type="Label" parent="Center/Content"]
+[node name="Title" type="Label" parent="Center/Content" unique_id=399392143]
 layout_mode = 2
 theme_override_font_sizes/font_size = 48
 text = "Choose a stage"
 
-[node name="Subtitle" type="Label" parent="Center/Content"]
+[node name="Subtitle" type="Label" parent="Center/Content" unique_id=408605371]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.62, 0.73, 0.76, 1)
 text = "Take a walk, or put your snowball aim to the test."
 
-[node name="Spacer" type="Control" parent="Center/Content"]
+[node name="Spacer" type="Control" parent="Center/Content" unique_id=231423603]
 custom_minimum_size = Vector2(0, 8)
 layout_mode = 2
 
-[node name="Stages" type="HBoxContainer" parent="Center/Content"]
+[node name="Stages" type="HBoxContainer" parent="Center/Content" unique_id=102069594]
 layout_mode = 2
 theme_override_constants/separation = 24
 
-[node name="Courtyard" type="PanelContainer" parent="Center/Content/Stages"]
+[node name="Courtyard" type="PanelContainer" parent="Center/Content/Stages" unique_id=997741763]
 custom_minimum_size = Vector2(408, 285)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_styles/panel = SubResource("Card")
 
-[node name="Margin" type="MarginContainer" parent="Center/Content/Stages/Courtyard"]
+[node name="Margin" type="MarginContainer" parent="Center/Content/Stages/Courtyard" unique_id=1263988890]
 layout_mode = 2
 theme_override_constants/margin_left = 28
 theme_override_constants/margin_top = 26
 theme_override_constants/margin_right = 28
 theme_override_constants/margin_bottom = 26
 
-[node name="Info" type="VBoxContainer" parent="Center/Content/Stages/Courtyard/Margin"]
+[node name="Info" type="VBoxContainer" parent="Center/Content/Stages/Courtyard/Margin" unique_id=467138309]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="Tag" type="Label" parent="Center/Content/Stages/Courtyard/Margin/Info"]
+[node name="Tag" type="Label" parent="Center/Content/Stages/Courtyard/Margin/Info" unique_id=733439618]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.52, 0.81, 0.62, 1)
 theme_override_font_sizes/font_size = 14
 text = "01  /  EXPLORE & UNWIND"
 
-[node name="Title" type="Label" parent="Center/Content/Stages/Courtyard/Margin/Info"]
+[node name="Title" type="Label" parent="Center/Content/Stages/Courtyard/Margin/Info" unique_id=840360639]
 layout_mode = 2
 theme_override_font_sizes/font_size = 30
 text = "Courtyard"
 
-[node name="Description" type="Label" parent="Center/Content/Stages/Courtyard/Margin/Info"]
+[node name="Description" type="Label" parent="Center/Content/Stages/Courtyard/Margin/Info" unique_id=1504842541]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_colors/font_color = Color(0.65, 0.76, 0.78, 1)
-text = "Explore a sunny courtyard. Walk, sprint,\njump, and find your way around the props."
+text = "Explore a sunny courtyard. Run, walk,
+jump, and find your way around the props."
 
-[node name="CourtyardButton" type="Button" parent="Center/Content/Stages/Courtyard/Margin/Info"]
+[node name="CourtyardButton" type="Button" parent="Center/Content/Stages/Courtyard/Margin/Info" unique_id=267209969]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 52)
 layout_mode = 2
 mouse_default_cursor_shape = 2
 theme_override_styles/normal = SubResource("GreenButton")
-theme_override_styles/hover = SubResource("GreenHover")
 theme_override_styles/pressed = SubResource("GreenHover")
+theme_override_styles/hover = SubResource("GreenHover")
 theme_override_styles/focus = SubResource("Focus")
 text = "Enter Courtyard"
 
-[node name="SnowRange" type="PanelContainer" parent="Center/Content/Stages"]
+[node name="SnowRange" type="PanelContainer" parent="Center/Content/Stages" unique_id=1069650655]
 custom_minimum_size = Vector2(408, 285)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_styles/panel = SubResource("Card")
 
-[node name="Margin" type="MarginContainer" parent="Center/Content/Stages/SnowRange"]
+[node name="Margin" type="MarginContainer" parent="Center/Content/Stages/SnowRange" unique_id=872717193]
 layout_mode = 2
 theme_override_constants/margin_left = 28
 theme_override_constants/margin_top = 26
 theme_override_constants/margin_right = 28
 theme_override_constants/margin_bottom = 26
 
-[node name="Info" type="VBoxContainer" parent="Center/Content/Stages/SnowRange/Margin"]
+[node name="Info" type="VBoxContainer" parent="Center/Content/Stages/SnowRange/Margin" unique_id=1413644386]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="Tag" type="Label" parent="Center/Content/Stages/SnowRange/Margin/Info"]
+[node name="Tag" type="Label" parent="Center/Content/Stages/SnowRange/Margin/Info" unique_id=1166477434]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.54, 0.78, 0.93, 1)
 theme_override_font_sizes/font_size = 14
 text = "02  /  AIM & THROW"
 
-[node name="Title" type="Label" parent="Center/Content/Stages/SnowRange/Margin/Info"]
+[node name="Title" type="Label" parent="Center/Content/Stages/SnowRange/Margin/Info" unique_id=2139091182]
 layout_mode = 2
 theme_override_font_sizes/font_size = 30
 text = "Snow Range"
 
-[node name="Description" type="Label" parent="Center/Content/Stages/SnowRange/Margin/Info"]
+[node name="Description" type="Label" parent="Center/Content/Stages/SnowRange/Margin/Info" unique_id=720139134]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_colors/font_color = Color(0.65, 0.76, 0.78, 1)
-text = "Head into the snow. Throw snowballs\nand knock down all eight targets."
+text = "Head into the snow. Throw snowballs
+and knock down all eight targets."
 
-[node name="SnowButton" type="Button" parent="Center/Content/Stages/SnowRange/Margin/Info"]
+[node name="SnowButton" type="Button" parent="Center/Content/Stages/SnowRange/Margin/Info" unique_id=2047997604]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 52)
 layout_mode = 2
 mouse_default_cursor_shape = 2
 theme_override_styles/normal = SubResource("BlueButton")
-theme_override_styles/hover = SubResource("BlueHover")
 theme_override_styles/pressed = SubResource("BlueHover")
+theme_override_styles/hover = SubResource("BlueHover")
 theme_override_styles/focus = SubResource("Focus")
 text = "Enter Snow Range"
 
-[node name="Status" type="Label" parent="Center/Content"]
+[node name="Status" type="Label" parent="Center/Content" unique_id=261494512]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.51, 0.65, 0.69, 1)
@@ -224,5 +232,4 @@ text = "WASD / ZQSD / Arrows to move  ·  Tab to return to this menu"
 horizontal_alignment = 1
 
 [connection signal="pressed" from="Center/Content/Stages/Courtyard/Margin/Info/CourtyardButton" to="." method="_on_courtyard_pressed"]
-
 [connection signal="pressed" from="Center/Content/Stages/SnowRange/Margin/Info/SnowButton" to="." method="_on_snow_range_pressed"]

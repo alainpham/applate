@@ -1,5 +1,40 @@
 # Web export
 
+## Player animations
+
+Press Space to jump and C to roll. The controller plays `JumpStart` once before
+applying the jump impulse, loops `JumpAir` while airborne (including ledge falls),
+and plays `JumpLand` once on ground contact. Takeoff and recovery timings come
+from the imported clips. The three actions replace the original `Jump` action
+in `entities/player/player.blend` and use a few keyed poses with interpolation.
+
+Movement runs by default at 5.8 units per second using `Run`. Hold Shift to walk
+at 3.2 units per second using `Walk`. The animation blends between the two cycles
+as movement speed changes and returns to `Idle` when stopped.
+
+`Pelvis` is the body's top-level bone. Both foot IK targets and both knee poles
+are separate top-level controls, so they remain independent of pelvis rotation.
+Godot moves and turns the character.
+
+The spring arm sits 0.75 units to the camera pivot's right, keeping the crosshair
+clear of the character's head as the camera turns and zooms. Snowball aiming uses
+the ray through the center of this offset camera.
+
+`Roll` is an in-place, 20-frame action. Godot handles its travel through
+`CharacterBody3D` collisions, using the same running or walking speed and
+acceleration as normal movement. The direction is fixed when the roll starts.
+
+The player handles left-click snowball throws, including the animation, release
+delay, cooldown, and camera aiming. Set its `throw_speed` property to change the
+fixed launch speed (24 units per second by default). Snowballs follow gravity
+after release, so longer throws require aiming higher.
+
+Clicks anywhere during a roll queue one throw. The arm wind-up starts during
+the last 0.25 seconds of recovery, while the torso and legs finish rolling.
+Late clicks speed up the wind-up so the ball is released as the character
+stands upright at the end of the roll. Normal throws release 0.25 seconds
+after their animation starts.
+
 The **Web** preset exports the project's main scene to `exports/web/index.html`.
 It uses the Compatibility renderer and single-threaded Web templates.
 

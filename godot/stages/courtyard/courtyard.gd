@@ -74,7 +74,7 @@ func make_hud() -> void:
 	panel.add_theme_stylebox_override("panel", style)
 	hud.add_child(panel)
 	var label := Label.new()
-	label.text = "THE COURTYARD\nWASD / ZQSD / Arrows  ·  Move\nMouse  ·  Look     Shift  ·  Sprint     Space  ·  Jump\nWheel  ·  Zoom     R  ·  Reset     Esc  ·  Release mouse\nClick to capture the mouse again"
+	label.text = "THE COURTYARD\nWASD / ZQSD / Arrows  ·  Move     C  ·  Roll\nMouse  ·  Look     Shift  ·  Walk     Space  ·  Jump\nLeft click  ·  Throw snowball     Wheel  ·  Zoom\nR  ·  Reset     Esc  ·  Release mouse\nClick to capture the mouse again"
 	label.add_theme_font_size_override("font_size", 16)
 	label.add_theme_color_override("font_color", Color("e3ece7"))
 	panel.add_child(label)
