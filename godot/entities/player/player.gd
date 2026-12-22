@@ -11,7 +11,7 @@ enum JumpPhase { NONE, TAKEOFF, AIRBORNE, RECOVERY }
 
 @export var walk_speed: float = 3.2
 @export var run_speed: float = 5.8
-@export var jump_speed: float = 6.0
+@export var jump_speed: float = 4.0
 @export_range(0.1, 100.0, 0.1, "or_greater") var throw_speed := 24.0
 @export var acceleration: float = 20.0
 @export var turn_speed: float = 30.0
@@ -200,7 +200,7 @@ func _setup_animation_tree() -> void:
 		var node := AnimationNodeAnimation.new()
 		node.animation = clip
 		jump_states.add_node(clip, node)
-		animation_player.get_animation(clip).loop_mode = Animation.LOOP_LINEAR if clip == "JumpAir" else Animation.LOOP_NONE
+		animation_player.get_animation(clip).loop_mode = Animation.LOOP_NONE
 	for pair in [["JumpStart", "JumpAir"], ["JumpAir", "JumpLand"], ["JumpLand", "JumpStart"], ["JumpLand", "JumpAir"]]:
 		var transition := AnimationNodeStateMachineTransition.new()
 		# Reach the impact pose quickly enough for the four-frame landing.

@@ -3,8 +3,8 @@
 ## Player animations
 
 Press Space to jump and C to roll. The controller plays `JumpStart` once before
-applying the jump impulse, loops `JumpAir` while airborne (including ledge falls),
-and plays `JumpLand` once on ground contact. Takeoff and recovery timings come
+applying the jump impulse, plays the `JumpAir` frontflip once while airborne
+(including ledge falls), and plays `JumpLand` once on ground contact. Takeoff and recovery timings come
 from the imported clips. The three actions replace the original `Jump` action
 in `entities/player/player.blend` and use a few keyed poses with interpolation.
 
