@@ -61,6 +61,20 @@ corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 
+[sub_resource type="StyleBoxFlat" id="OutfitSelected"]
+bg_color = Color(0.13, 0.29, 0.36, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.52, 0.81, 0.93, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="ButtonGroup" id="OutfitGroup"]
+
 [node name="StageSelection" type="Control" unique_id=383095089]
 layout_mode = 3
 anchors_preset = 15
@@ -123,9 +137,46 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.62, 0.73, 0.76, 1)
 text = "Take a walk, or put your snowball aim to the test."
 
-[node name="Spacer" type="Control" parent="Center/Content" unique_id=231423603]
-custom_minimum_size = Vector2(0, 8)
+[node name="Outfit" type="HBoxContainer" parent="Center/Content"]
 layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="CharacterLabel" type="Label" parent="Center/Content/Outfit"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.76, 0.86, 0.88, 1)
+text = "Character"
+
+[node name="NinjaButton" type="Button" parent="Center/Content/Outfit"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(152, 48)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+toggle_mode = true
+button_group = SubResource("OutfitGroup")
+theme_override_colors/font_hover_color = Color(0.65, 0.88, 0.98, 1)
+theme_override_styles/normal = SubResource("Card")
+theme_override_styles/pressed = SubResource("OutfitSelected")
+theme_override_styles/hover = SubResource("Card")
+theme_override_styles/hover_pressed = SubResource("OutfitSelected")
+theme_override_styles/focus = SubResource("Focus")
+text = "Ninja"
+
+[node name="ForemanButton" type="Button" parent="Center/Content/Outfit"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(152, 48)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+toggle_mode = true
+button_group = SubResource("OutfitGroup")
+theme_override_colors/font_hover_color = Color(0.65, 0.88, 0.98, 1)
+theme_override_styles/normal = SubResource("Card")
+theme_override_styles/pressed = SubResource("OutfitSelected")
+theme_override_styles/hover = SubResource("Card")
+theme_override_styles/hover_pressed = SubResource("OutfitSelected")
+theme_override_styles/focus = SubResource("Focus")
+text = "Foreman"
 
 [node name="Stages" type="HBoxContainer" parent="Center/Content" unique_id=102069594]
 layout_mode = 2

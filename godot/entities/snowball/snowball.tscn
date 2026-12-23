@@ -7,14 +7,13 @@ radius = 0.16
 
 [sub_resource type="StandardMaterial3D" id="Snow"]
 albedo_color = Color(0.94, 0.98, 1, 1)
-roughness = 0.95
 
 [sub_resource type="SphereMesh" id="Mesh"]
 material = SubResource("Snow")
 radius = 0.16
 height = 0.32
 radial_segments = 10
-rings = 5
+rings = 23
 
 [node name="Snowball" type="CharacterBody3D" unique_id=655392140 groups=["snowballs"]]
 collision_layer = 0

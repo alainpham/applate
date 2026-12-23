@@ -6,6 +6,14 @@ const THROW_RELEASE_DELAY := 0.25
 const POST_ROLL_THROW_WINDOW := 0.2
 const THROW_ARM_BONES := ["Shoulder.L", "UpperArm.L", "LowerArm.L", "Hand.L", "Shoulder.R", "UpperArm.R", "LowerArm.R", "Hand.R"]
 const THROW_BODY_BONES := ["Spine1", "Spine2", "Head"]
+const MIN_CAMERA_PITCH := -1.05
+const MAX_CAMERA_PITCH := 0.15
+const CAMERA_RETURN_DELAY := 0.08
+const CAMERA_RETURN_RESPONSE := 10.0
+const CAMERA_DISTANCE_EPSILON := 0.005
+const TOUCH_AIM_RESPONSE := 28.0
+const TOUCH_STEERING_RESPONSE := 15.0
+const THROW_AIM_SENSITIVITY_MULTIPLIER := 0.55
 
 enum JumpPhase { NONE, TAKEOFF, AIRBORNE, RECOVERY }
 
@@ -16,11 +24,17 @@ enum JumpPhase { NONE, TAKEOFF, AIRBORNE, RECOVERY }
 @export var acceleration: float = 20.0
 @export var turn_speed: float = 30.0
 @export var mouse_sensitivity: float = 0.003
+@export var touch_sensitivity: float = 0.0045
 
 @onready var model: Node3D = $Visual
+@onready var foreman_mesh: MeshInstance3D = $Visual/Character/Armature/Skeleton3D/Character_Foreman
+@onready var ninja_mesh: MeshInstance3D = $Visual/Character/Armature/Skeleton3D/Character_Ninja
+@onready var helmet_mesh: MeshInstance3D = $Visual/Character/Armature/Skeleton3D/Helmet
 @onready var pivot: Node3D = $CameraPivot
 @onready var spring_arm: SpringArm3D = $CameraPivot/SpringArm3D
-@onready var camera: Camera3D = $CameraPivot/SpringArm3D/Camera3D
+@onready var camera_collision_limit: Marker3D = $CameraPivot/SpringArm3D/CollisionLimit
+@onready var camera: Camera3D = $CameraPivot/Camera3D
+@onready var touch_controls: PlayerTouchControls = $HUD/Controls
 var animation_player: AnimationPlayer
 var spawn_position: Vector3
 var respawn_pending := false
@@ -32,6 +46,7 @@ var jump_start_duration: float
 var jump_land_duration: float
 var jump_playback: AnimationNodeStateMachinePlayback
 var roll_direction := Vector3.ZERO
+var roll_input_strength := 1.0
 var roll_elapsed := 0.0
 var roll_duration: float
 var throw_cooldown := 0.0
@@ -39,9 +54,22 @@ var throw_requested := false
 var throw_release_remaining := -1.0
 var post_roll_throw_remaining := 0.0
 var throw_overlaps_roll := false
+var touch_jump_pending := false
+var touch_roll_pending := false
+var touch_aim_target := Vector2.ZERO
+var touch_aim_pending := false
+var touch_movement_yaw := 0.0
+var touch_stick_was_active := false
+var camera_distance := -1.0
+var camera_return_remaining := 0.0
 
 func _ready() -> void:
+	var is_foreman := PlayerOutfit.get_selected() == PlayerOutfit.FOREMAN
+	foreman_mesh.visible = is_foreman
+	helmet_mesh.visible = is_foreman
+	ninja_mesh.visible = not is_foreman
 	spawn_position = global_position
+	touch_movement_yaw = pivot.rotation.y
 	spring_arm.add_excluded_object(get_rid())
 	animation_player = model.find_child("AnimationPlayer", true, false) as AnimationPlayer
 	if animation_player:
@@ -50,27 +78,85 @@ func _ready() -> void:
 				animation_player.get_animation(clip).loop_mode = Animation.LOOP_LINEAR
 		_setup_animation_tree()
 	# Browsers require a user gesture before granting pointer lock.
-	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if OS.has_feature("web") else Input.MOUSE_MODE_CAPTURED
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if OS.has_feature("web") or touch_controls.visible else Input.MOUSE_MODE_CAPTURED
 
 func _unhandled_input(event: InputEvent) -> void:
+	if touch_controls.visible and event.device == InputEvent.DEVICE_ID_EMULATION:
+		return
 	if event.is_action_pressed("release_mouse"):
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	if event is InputEventMouseButton and event.pressed:
 		if event.button_index == MOUSE_BUTTON_LEFT:
 			if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
-				throw_requested = true
+				_request_throw()
 			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 		elif event.button_index == MOUSE_BUTTON_WHEEL_UP:
 			spring_arm.spring_length = maxf(2.0, spring_arm.spring_length - 0.4)
 		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
 			spring_arm.spring_length = minf(8.0, spring_arm.spring_length + 0.4)
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
-		pivot.rotation.y -= event.relative.x * mouse_sensitivity
-		spring_arm.rotation.x = clampf(spring_arm.rotation.x - event.relative.y * mouse_sensitivity, -1.05, 0.15)
+		touch_aim_pending = false
+		_aim_camera(event.relative * mouse_sensitivity)
 	if event.is_action_pressed("reset_player"):
 		respawn()
 
+func _aim_camera(offset: Vector2) -> void:
+	pivot.rotation.y -= offset.x
+	spring_arm.rotation.x = clampf(spring_arm.rotation.x - offset.y, MIN_CAMERA_PITCH, MAX_CAMERA_PITCH)
+
+func _on_touch_aim_dragged(relative: Vector2) -> void:
+	if not touch_aim_pending:
+		touch_aim_target = Vector2(pivot.rotation.y, spring_arm.rotation.x)
+	var gain := THROW_AIM_SENSITIVITY_MULTIPLIER if touch_controls.is_aiming_throw() else 1.0
+	touch_aim_target -= relative * touch_sensitivity * gain
+	touch_aim_target.x = wrapf(touch_aim_target.x, -PI, PI)
+	touch_aim_target.y = clampf(touch_aim_target.y, MIN_CAMERA_PITCH, MAX_CAMERA_PITCH)
+	touch_aim_pending = true
+
+func _process(delta: float) -> void:
+	if touch_aim_pending:
+		var yaw_difference := angle_difference(pivot.rotation.y, touch_aim_target.x)
+		var pitch_difference := touch_aim_target.y - spring_arm.rotation.x
+		var blend := 1.0 - exp(-TOUCH_AIM_RESPONSE * delta)
+		if maxf(absf(yaw_difference), absf(pitch_difference)) < 0.0005:
+			blend = 1.0
+			touch_aim_pending = false
+		_aim_camera(-Vector2(yaw_difference, pitch_difference) * blend)
+	_update_camera_distance(delta)
+
+func _update_camera_distance(delta: float) -> void:
+	var clear_distance := maxf(0.0, camera_collision_limit.position.z)
+	if camera_distance < 0.0:
+		camera_distance = clear_distance
+	elif clear_distance < camera_distance:
+		# Retract as soon as the spring arm hits something.
+		if camera_distance - clear_distance > CAMERA_DISTANCE_EPSILON:
+			camera_return_remaining = CAMERA_RETURN_DELAY
+		camera_distance = clear_distance
+	elif clear_distance > camera_distance:
+		if camera_return_remaining > 0.0:
+			camera_return_remaining = maxf(0.0, camera_return_remaining - delta)
+		else:
+			camera_distance = lerpf(camera_distance, clear_distance, 1.0 - exp(-CAMERA_RETURN_RESPONSE * delta))
+			if clear_distance - camera_distance < CAMERA_DISTANCE_EPSILON:
+				camera_distance = clear_distance
+	# The arm moves the probe. Apply the smoothed distance to the rendered camera.
+	camera.transform = spring_arm.transform.translated_local(Vector3.BACK * camera_distance)
+
+func _on_touch_jump_requested() -> void:
+	touch_jump_pending = true
+
+func _on_touch_roll_requested() -> void:
+	touch_roll_pending = true
+
+func _request_throw() -> void:
+	throw_requested = true
+
 func _physics_process(delta: float) -> void:
+	var jump_pressed := Input.is_action_just_pressed("jump") or touch_jump_pending
+	var roll_pressed := Input.is_action_just_pressed("roll") or touch_roll_pending
+	touch_jump_pending = false
+	touch_roll_pending = false
 	if global_position.y < -10.0:
 		respawn()
 		return
@@ -83,10 +169,21 @@ func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 	var input := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
-	var direction := pivot.basis * Vector3(input.x, 0.0, input.y)
+	var using_stick := input.is_zero_approx() and not touch_controls.movement.is_zero_approx()
+	var movement_basis := pivot.basis
+	if using_stick:
+		input = touch_controls.movement
+		if not touch_stick_was_active:
+			touch_movement_yaw = pivot.rotation.y
+		elif not touch_controls.is_aiming_throw():
+			# Ease back toward camera-relative steering after an aimed throw.
+			touch_movement_yaw = lerp_angle(touch_movement_yaw, pivot.rotation.y, 1.0 - exp(-TOUCH_STEERING_RESPONSE * delta))
+		movement_basis = Basis(Vector3.UP, touch_movement_yaw)
+	touch_stick_was_active = using_stick
+	var direction := movement_basis * Vector3(input.x, 0.0, input.y)
 	direction.y = 0.0
-	if Input.is_action_just_pressed("roll") and is_on_floor() and not jump_animation_active and not is_rolling():
-		_start_roll(direction)
+	if roll_pressed and is_on_floor() and not jump_animation_active and not is_rolling():
+		_start_roll(direction, input.length() if using_stick else 1.0)
 	if is_rolling():
 		_advance_roll(delta)
 		return
@@ -102,7 +199,7 @@ func _physics_process(delta: float) -> void:
 		if jump_phase_elapsed >= jump_land_duration:
 			jump_animation_active = false
 			jump_phase = JumpPhase.NONE
-	if is_on_floor() and jump_phase != JumpPhase.TAKEOFF and Input.is_action_just_pressed("jump"):
+	if is_on_floor() and jump_phase != JumpPhase.TAKEOFF and jump_pressed:
 		_start_jump_animation()
 	var was_on_floor := is_on_floor()
 	_move_horizontal(direction, delta)
@@ -141,12 +238,13 @@ func _update_movement_animation(horizontal_speed: float, delta: float) -> void:
 func is_rolling() -> bool:
 	return roll_direction != Vector3.ZERO
 
-func _start_roll(direction: Vector3) -> void:
+func _start_roll(direction: Vector3, input_strength: float) -> void:
 	if not animation_tree or animation_tree.get("parameters/ThrowLayer/active"):
 		return
 	if animation_tree.get("parameters/ThrowLayer/request") == AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE:
 		return
 	roll_direction = direction.normalized() if not direction.is_zero_approx() else -model.basis.z
+	roll_input_strength = input_strength
 	model.rotation.y = atan2(-roll_direction.x, -roll_direction.z)
 	roll_elapsed = 0.0
 	post_roll_throw_remaining = 0.0
@@ -154,7 +252,7 @@ func _start_roll(direction: Vector3) -> void:
 
 func _advance_roll(delta: float) -> void:
 	# Keep normal locomotion speed, acceleration, and collisions throughout the roll.
-	_move_horizontal(roll_direction, delta)
+	_move_horizontal(roll_direction * roll_input_strength, delta)
 	_update_movement_animation(Vector2(velocity.x, velocity.z).length(), delta)
 	if roll_elapsed >= roll_duration or is_equal_approx(roll_elapsed, roll_duration):
 		roll_direction = Vector3.ZERO
@@ -168,6 +266,8 @@ func respawn() -> void:
 	reset_throw()
 	global_position = spawn_position
 	respawn_pending = true
+	camera_distance = -1.0
+	camera_return_remaining = 0.0
 	velocity = Vector3.ZERO
 	jump_animation_active = false
 	jump_phase = JumpPhase.NONE

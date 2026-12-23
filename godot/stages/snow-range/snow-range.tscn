@@ -632,13 +632,6 @@ mesh = SubResource("FenceMesh")
 [node name="Player" parent="." unique_id=639490309 instance=ExtResource("2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 8)
 
-[node name="CameraPivot" parent="Player" index="2" unique_id=1335093108]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
-
-[node name="SpringArm3D" parent="Player/CameraPivot" index="0" unique_id=2012290049]
-transform = Transform3D(1, 0, 0, 0, 0.99955004, 0.0299955, 0, -0.0299955, 0.99955004, 0.75, 0, 0)
-spring_length = 4.5
-
 [node name="Snowfall" type="CPUParticles3D" parent="." unique_id=1839243986]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9, 8)
 amount = 320
@@ -697,20 +690,10 @@ Shift  ·  Walk     Space  ·  Jump     C  ·  Roll
 T  ·  Reset targets     R  ·  Reset player
 Esc  ·  Release mouse     Click  ·  Resume"
 
-[node name="Crosshair" type="Label" parent="HUD" unique_id=1727461156]
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -12.0
-offset_top = -18.0
-offset_right = 12.0
-offset_bottom = 18.0
-theme_override_colors/font_color = Color(0.1, 0.22, 0.3, 1)
-theme_override_font_sizes/font_size = 28
-text = "+"
-horizontal_alignment = 1
+[node name="ResetButton" type="Button" parent="HUD/Panel/Margin/Info"]
+visible = false
+layout_mode = 2
+text = "Reset targets"
 
 [node name="Status" type="Label" parent="HUD" unique_id=676225316]
 anchors_preset = 12
@@ -726,4 +709,4 @@ horizontal_alignment = 1
 
 [node name="StageMenu" parent="." instance=ExtResource("StageMenu")]
 
-[editable path="Player"]
+[connection signal="pressed" from="HUD/Panel/Margin/Info/ResetButton" to="." method="reset_range"]

@@ -16,9 +16,9 @@ as movement speed changes and returns to `Idle` when stopped.
 are separate top-level controls, so they remain independent of pelvis rotation.
 Godot moves and turns the character.
 
-The spring arm sits 0.75 units to the camera pivot's right, keeping the crosshair
-clear of the character's head as the camera turns and zooms. Snowball aiming uses
-the ray through the center of this offset camera.
+Both stages inherit their camera rig from `entities/player/player.tscn`. The
+spring arm's local X position sets the shoulder offset. Snowball aiming uses
+the ray through the center of the camera.
 
 `Roll` is an in-place, 20-frame action. Godot handles its travel through
 `CharacterBody3D` collisions, using the same running or walking speed and
