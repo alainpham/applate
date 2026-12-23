@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://2in28rdijxe0" path="res://entities/player/player.blend" id="2"]
 [ext_resource type="Script" uid="uid://x4sny7xwe06h" path="res://entities/player/touch-controls.gd" id="3_touch"]
 [ext_resource type="Script" uid="uid://dxv3dutl15po" path="res://entities/player/crosshair.gd" id="4_crosshair"]
+[ext_resource type="Script" path="res://entities/player/player-hitbox.gd" id="5_hitbox"]
 
 [sub_resource type="CapsuleShape3D" id="Capsule"]
 radius = 0.3
@@ -12,7 +13,42 @@ height = 1.8
 [sub_resource type="SphereShape3D" id="CameraShape"]
 radius = 0.18
 
+[sub_resource type="BoxShape3D" id="HitboxShapePelvis"]
+size = Vector3(0.365, 0.13, 0.236)
+
+[sub_resource type="BoxShape3D" id="HitboxShapeSpine1"]
+size = Vector3(0.365, 0.264, 0.254)
+
+[sub_resource type="BoxShape3D" id="HitboxShapeSpine2"]
+size = Vector3(0.144, 0.08, 0.224)
+
+[sub_resource type="BoxShape3D" id="HitboxShapeHead"]
+size = Vector3(0.485, 0.542, 0.651)
+
+[sub_resource type="BoxShape3D" id="HitboxShapeShoulderL"]
+size = Vector3(0.124, 0.045, 0.214)
+
+[sub_resource type="BoxShape3D" id="HitboxShapeUpperArmL"]
+size = Vector3(0.084, 0.138, 0.158)
+
+[sub_resource type="BoxShape3D" id="HitboxShapeLowerArmL"]
+size = Vector3(0.066, 0.18, 0.135)
+
+[sub_resource type="BoxShape3D" id="HitboxShapeHandL"]
+size = Vector3(0.127, 0.163, 0.23)
+
+[sub_resource type="BoxShape3D" id="HitboxShapeUpperLegL"]
+size = Vector3(0.146, 0.304, 0.184)
+
+[sub_resource type="BoxShape3D" id="HitboxShapeLowerLegL"]
+size = Vector3(0.151, 0.281, 0.136)
+
+[sub_resource type="BoxShape3D" id="HitboxShapeFootL"]
+size = Vector3(0.16, 0.334, 0.199)
+
 [node name="Player" type="CharacterBody3D" unique_id=990919384]
+collision_layer = 2
+collision_mask = 3
 floor_snap_length = 0.3
 script = ExtResource("1")
 
@@ -49,6 +85,240 @@ bones/21/rotation = Quaternion(0.7952886, -0.037247654, 0.041398913, 0.6036678)
 
 [node name="Character_Ninja" parent="Visual/Character/Armature/Skeleton3D" index="1" unique_id=2103816845]
 visible = false
+
+[node name="PelvisAttachment" type="BoneAttachment3D" parent="Visual/Character/Armature/Skeleton3D"]
+bone_name = "Pelvis"
+
+[node name="PelvisHitbox" type="StaticBody3D" parent="Visual/Character/Armature/Skeleton3D/PelvisAttachment"]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("5_hitbox")
+body_part = &"Pelvis"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Visual/Character/Armature/Skeleton3D/PelvisAttachment/PelvisHitbox"]
+position = Vector3(0, 0.048, 0.024)
+shape = SubResource("HitboxShapePelvis")
+
+[node name="Spine1Attachment" type="BoneAttachment3D" parent="Visual/Character/Armature/Skeleton3D"]
+bone_name = "Spine1"
+
+[node name="Spine1Hitbox" type="StaticBody3D" parent="Visual/Character/Armature/Skeleton3D/Spine1Attachment"]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("5_hitbox")
+body_part = &"Spine1"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Visual/Character/Armature/Skeleton3D/Spine1Attachment/Spine1Hitbox"]
+position = Vector3(0, 0.092, 0.023)
+shape = SubResource("HitboxShapeSpine1")
+
+[node name="Spine2Attachment" type="BoneAttachment3D" parent="Visual/Character/Armature/Skeleton3D"]
+bone_name = "Spine2"
+
+[node name="Spine2Hitbox" type="StaticBody3D" parent="Visual/Character/Armature/Skeleton3D/Spine2Attachment"]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("5_hitbox")
+body_part = &"Spine2"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Visual/Character/Armature/Skeleton3D/Spine2Attachment/Spine2Hitbox"]
+position = Vector3(0, 0.17, 0.024)
+shape = SubResource("HitboxShapeSpine2")
+
+[node name="HeadAttachment" type="BoneAttachment3D" parent="Visual/Character/Armature/Skeleton3D"]
+bone_name = "Head"
+
+[node name="HeadHitbox" type="StaticBody3D" parent="Visual/Character/Armature/Skeleton3D/HeadAttachment"]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("5_hitbox")
+body_part = &"Head"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Visual/Character/Armature/Skeleton3D/HeadAttachment/HeadHitbox"]
+position = Vector3(0, 0.299, 0.047)
+shape = SubResource("HitboxShapeHead")
+
+[node name="ShoulderLAttachment" type="BoneAttachment3D" parent="Visual/Character/Armature/Skeleton3D"]
+bone_name = "Shoulder.L"
+
+[node name="ShoulderLHitbox" type="StaticBody3D" parent="Visual/Character/Armature/Skeleton3D/ShoulderLAttachment"]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("5_hitbox")
+body_part = &"Shoulder.L"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Visual/Character/Armature/Skeleton3D/ShoulderLAttachment/ShoulderLHitbox"]
+position = Vector3(0.0052, 0.106, 0.019)
+shape = SubResource("HitboxShapeShoulderL")
+
+[node name="UpperArmLAttachment" type="BoneAttachment3D" parent="Visual/Character/Armature/Skeleton3D"]
+bone_name = "UpperArm.L"
+
+[node name="UpperArmLHitbox" type="StaticBody3D" parent="Visual/Character/Armature/Skeleton3D/UpperArmLAttachment"]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("5_hitbox")
+body_part = &"UpperArm.L"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Visual/Character/Armature/Skeleton3D/UpperArmLAttachment/UpperArmLHitbox"]
+position = Vector3(-0.0067, 0.156, 0.022)
+shape = SubResource("HitboxShapeUpperArmL")
+
+[node name="LowerArmLAttachment" type="BoneAttachment3D" parent="Visual/Character/Armature/Skeleton3D"]
+bone_name = "LowerArm.L"
+
+[node name="LowerArmLHitbox" type="StaticBody3D" parent="Visual/Character/Armature/Skeleton3D/LowerArmLAttachment"]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("5_hitbox")
+body_part = &"LowerArm.L"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Visual/Character/Armature/Skeleton3D/LowerArmLAttachment/LowerArmLHitbox"]
+position = Vector3(0.0036, 0.096, 0.012)
+shape = SubResource("HitboxShapeLowerArmL")
+
+[node name="HandLAttachment" type="BoneAttachment3D" parent="Visual/Character/Armature/Skeleton3D"]
+bone_name = "Hand.L"
+
+[node name="HandLHitbox" type="StaticBody3D" parent="Visual/Character/Armature/Skeleton3D/HandLAttachment"]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("5_hitbox")
+body_part = &"Hand.L"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Visual/Character/Armature/Skeleton3D/HandLAttachment/HandLHitbox"]
+position = Vector3(0.0308, 0.123, 0.023)
+shape = SubResource("HitboxShapeHandL")
+
+[node name="UpperLegLAttachment" type="BoneAttachment3D" parent="Visual/Character/Armature/Skeleton3D"]
+bone_name = "UpperLeg.L"
+
+[node name="UpperLegLHitbox" type="StaticBody3D" parent="Visual/Character/Armature/Skeleton3D/UpperLegLAttachment"]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("5_hitbox")
+body_part = &"UpperLeg.L"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Visual/Character/Armature/Skeleton3D/UpperLegLAttachment/UpperLegLHitbox"]
+position = Vector3(0.0197, 0.172, -0.003)
+shape = SubResource("HitboxShapeUpperLegL")
+
+[node name="LowerLegLAttachment" type="BoneAttachment3D" parent="Visual/Character/Armature/Skeleton3D"]
+bone_name = "LowerLeg.L"
+
+[node name="LowerLegLHitbox" type="StaticBody3D" parent="Visual/Character/Armature/Skeleton3D/LowerLegLAttachment"]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("5_hitbox")
+body_part = &"LowerLeg.L"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Visual/Character/Armature/Skeleton3D/LowerLegLAttachment/LowerLegLHitbox"]
+position = Vector3(0.0025, 0.149, 0.022)
+shape = SubResource("HitboxShapeLowerLegL")
+
+[node name="FootLAttachment" type="BoneAttachment3D" parent="Visual/Character/Armature/Skeleton3D"]
+bone_name = "Foot.L"
+
+[node name="FootLHitbox" type="StaticBody3D" parent="Visual/Character/Armature/Skeleton3D/FootLAttachment"]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("5_hitbox")
+body_part = &"Foot.L"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Visual/Character/Armature/Skeleton3D/FootLAttachment/FootLHitbox"]
+position = Vector3(0.0004, 0.167, 0.002)
+shape = SubResource("HitboxShapeFootL")
+
+[node name="ShoulderRAttachment" type="BoneAttachment3D" parent="Visual/Character/Armature/Skeleton3D"]
+bone_name = "Shoulder.R"
+
+[node name="ShoulderRHitbox" type="StaticBody3D" parent="Visual/Character/Armature/Skeleton3D/ShoulderRAttachment"]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("5_hitbox")
+body_part = &"Shoulder.R"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Visual/Character/Armature/Skeleton3D/ShoulderRAttachment/ShoulderRHitbox"]
+position = Vector3(-0.0052, 0.106, 0.019)
+shape = SubResource("HitboxShapeShoulderL")
+
+[node name="UpperArmRAttachment" type="BoneAttachment3D" parent="Visual/Character/Armature/Skeleton3D"]
+bone_name = "UpperArm.R"
+
+[node name="UpperArmRHitbox" type="StaticBody3D" parent="Visual/Character/Armature/Skeleton3D/UpperArmRAttachment"]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("5_hitbox")
+body_part = &"UpperArm.R"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Visual/Character/Armature/Skeleton3D/UpperArmRAttachment/UpperArmRHitbox"]
+position = Vector3(0.0067, 0.156, 0.022)
+shape = SubResource("HitboxShapeUpperArmL")
+
+[node name="LowerArmRAttachment" type="BoneAttachment3D" parent="Visual/Character/Armature/Skeleton3D"]
+bone_name = "LowerArm.R"
+
+[node name="LowerArmRHitbox" type="StaticBody3D" parent="Visual/Character/Armature/Skeleton3D/LowerArmRAttachment"]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("5_hitbox")
+body_part = &"LowerArm.R"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Visual/Character/Armature/Skeleton3D/LowerArmRAttachment/LowerArmRHitbox"]
+position = Vector3(-0.0036, 0.096, 0.012)
+shape = SubResource("HitboxShapeLowerArmL")
+
+[node name="HandRAttachment" type="BoneAttachment3D" parent="Visual/Character/Armature/Skeleton3D"]
+bone_name = "Hand.R"
+
+[node name="HandRHitbox" type="StaticBody3D" parent="Visual/Character/Armature/Skeleton3D/HandRAttachment"]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("5_hitbox")
+body_part = &"Hand.R"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Visual/Character/Armature/Skeleton3D/HandRAttachment/HandRHitbox"]
+position = Vector3(-0.0308, 0.123, 0.023)
+shape = SubResource("HitboxShapeHandL")
+
+[node name="UpperLegRAttachment" type="BoneAttachment3D" parent="Visual/Character/Armature/Skeleton3D"]
+bone_name = "UpperLeg.R"
+
+[node name="UpperLegRHitbox" type="StaticBody3D" parent="Visual/Character/Armature/Skeleton3D/UpperLegRAttachment"]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("5_hitbox")
+body_part = &"UpperLeg.R"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Visual/Character/Armature/Skeleton3D/UpperLegRAttachment/UpperLegRHitbox"]
+position = Vector3(-0.0197, 0.172, -0.003)
+shape = SubResource("HitboxShapeUpperLegL")
+
+[node name="LowerLegRAttachment" type="BoneAttachment3D" parent="Visual/Character/Armature/Skeleton3D"]
+bone_name = "LowerLeg.R"
+
+[node name="LowerLegRHitbox" type="StaticBody3D" parent="Visual/Character/Armature/Skeleton3D/LowerLegRAttachment"]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("5_hitbox")
+body_part = &"LowerLeg.R"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Visual/Character/Armature/Skeleton3D/LowerLegRAttachment/LowerLegRHitbox"]
+position = Vector3(-0.0025, 0.149, 0.022)
+shape = SubResource("HitboxShapeLowerLegL")
+
+[node name="FootRAttachment" type="BoneAttachment3D" parent="Visual/Character/Armature/Skeleton3D"]
+bone_name = "Foot.R"
+
+[node name="FootRHitbox" type="StaticBody3D" parent="Visual/Character/Armature/Skeleton3D/FootRAttachment"]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("5_hitbox")
+body_part = &"Foot.R"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Visual/Character/Armature/Skeleton3D/FootRAttachment/FootRHitbox"]
+position = Vector3(-0.0004, 0.167, 0.002)
+shape = SubResource("HitboxShapeFootL")
 
 [node name="CameraPivot" type="Node3D" parent="." unique_id=1335093108]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, 0)

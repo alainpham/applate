@@ -93,6 +93,12 @@ reset_player={
 ]
 }
 
+[layer_names]
+
+3d_physics/layer_1="World"
+3d_physics/layer_2="Player Movement"
+3d_physics/layer_3="Player Hitboxes"
+
 [physics]
 
 3d/physics_engine="Jolt Physics"

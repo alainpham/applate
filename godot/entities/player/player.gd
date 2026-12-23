@@ -1,5 +1,7 @@
 extends CharacterBody3D
 
+signal snowball_hit(body_part: StringName, direction: Vector3, point: Vector3)
+
 const SNOWBALL := preload("res://entities/snowball/snowball.tscn")
 const THROW_DELAY := 0.38
 const THROW_RELEASE_DELAY := 0.25
@@ -27,6 +29,7 @@ enum JumpPhase { NONE, TAKEOFF, AIRBORNE, RECOVERY }
 @export var touch_sensitivity: float = 0.0045
 
 @onready var model: Node3D = $Visual
+@onready var snowball_hitboxes := $Visual/Character/Armature/Skeleton3D.find_children("*", "StaticBody3D", true, false)
 @onready var foreman_mesh: MeshInstance3D = $Visual/Character/Armature/Skeleton3D/Character_Foreman
 @onready var ninja_mesh: MeshInstance3D = $Visual/Character/Armature/Skeleton3D/Character_Ninja
 @onready var helmet_mesh: MeshInstance3D = $Visual/Character/Armature/Skeleton3D/Helmet
@@ -409,12 +412,17 @@ func _spawn_snowball() -> CharacterBody3D:
 	var screen_center := get_viewport().get_visible_rect().size * 0.5
 	var origin := camera.project_ray_origin(screen_center)
 	var direction := camera.project_ray_normal(screen_center)
-	var query := PhysicsRayQueryParameters3D.create(origin, origin + direction * 70.0, 1, [get_rid()])
+	var excluded: Array[RID] = [get_rid()]
+	for hitbox: StaticBody3D in snowball_hitboxes:
+		excluded.append(hitbox.get_rid())
+	var query := PhysicsRayQueryParameters3D.create(origin, origin + direction * 70.0, 5, excluded)
 	var hit := get_world_3d().direct_space_state.intersect_ray(query)
 	var aim_point: Vector3 = hit.position if not hit.is_empty() else origin + direction * 35.0
 	var ball := SNOWBALL.instantiate() as CharacterBody3D
 	get_parent().add_child(ball)
 	ball.add_collision_exception_with(self)
+	for hitbox: StaticBody3D in snowball_hitboxes:
+		ball.add_collision_exception_with(hitbox)
 	ball.global_position = global_position + Vector3.UP * 1.3 + pivot.global_basis.x * 0.42 - pivot.global_basis.z * 0.5
 	var launch_direction := ball.global_position.direction_to(aim_point)
 	if launch_direction.is_zero_approx():
