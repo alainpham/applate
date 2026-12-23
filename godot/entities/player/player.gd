@@ -267,6 +267,7 @@ func _advance_roll(delta: float) -> void:
 
 func respawn() -> void:
 	reset_throw()
+	$Visual/Character/Armature/Skeleton3D/HitReaction.clear_reactions()
 	global_position = spawn_position
 	respawn_pending = true
 	camera_distance = -1.0

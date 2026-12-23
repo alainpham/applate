@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://x4sny7xwe06h" path="res://entities/player/touch-controls.gd" id="3_touch"]
 [ext_resource type="Script" uid="uid://dxv3dutl15po" path="res://entities/player/crosshair.gd" id="4_crosshair"]
 [ext_resource type="Script" path="res://entities/player/player-hitbox.gd" id="5_hitbox"]
+[ext_resource type="Script" path="res://entities/player/hit-reaction.gd" id="6_hit_reaction"]
 
 [sub_resource type="CapsuleShape3D" id="Capsule"]
 radius = 0.3
@@ -61,6 +62,7 @@ shape = SubResource("Capsule")
 [node name="Character" parent="Visual" unique_id=732405280 instance=ExtResource("2")]
 
 [node name="Skeleton3D" parent="Visual/Character/Armature" parent_id_path=PackedInt32Array(732405280, 26404309) index="0" unique_id=837576432]
+modifier_callback_mode_process = 0
 bones/1/position = Vector3(0.35732535, 0.34964058, -0.6098976)
 bones/2/rotation = Quaternion(0.022015698, 0.706764, 0.706764, -0.022015698)
 bones/3/rotation = Quaternion(-0.09293906, 0.7009724, 0.7009725, 0.09293906)
@@ -320,6 +322,9 @@ body_part = &"Foot.R"
 position = Vector3(-0.0004, 0.167, 0.002)
 shape = SubResource("HitboxShapeFootL")
 
+[node name="HitReaction" type="SkeletonModifier3D" parent="Visual/Character/Armature/Skeleton3D"]
+script = ExtResource("6_hit_reaction")
+
 [node name="CameraPivot" type="Node3D" parent="." unique_id=1335093108]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, 0)
 
@@ -364,5 +369,7 @@ script = ExtResource("3_touch")
 [connection signal="roll_requested" from="HUD/Controls" to="." method="_on_touch_roll_requested"]
 [connection signal="throw_aim_changed" from="HUD/Controls" to="HUD/Crosshair" method="set_aiming"]
 [connection signal="throw_requested" from="HUD/Controls" to="." method="_request_throw"]
+
+[connection signal="snowball_hit" from="." to="Visual/Character/Armature/Skeleton3D/HitReaction" method="react"]
 
 [editable path="Visual/Character"]

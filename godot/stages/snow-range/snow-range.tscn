@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" path="res://entities/snowball-target/snow-target.tscn" id="3"]
 
 [ext_resource type="PackedScene" path="res://stages/stage-menu/stage-menu.tscn" id="StageMenu"]
+[ext_resource type="PackedScene" path="res://entities/snowball-cannon/snowball-cannon.tscn" id="Cannon"]
 
 [sub_resource type="StandardMaterial3D" id="Snow"]
 albedo_color = Color(0.88, 0.94, 0.97, 1)
@@ -631,6 +632,10 @@ mesh = SubResource("FenceMesh")
 
 [node name="Player" parent="." unique_id=639490309 instance=ExtResource("2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 8)
+
+[node name="SnowballCannon" parent="." instance=ExtResource("Cannon")]
+position = Vector3(-7, 0, 5)
+rotation_degrees = Vector3(0, -90, 0)
 
 [node name="Snowfall" type="CPUParticles3D" parent="." unique_id=1839243986]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9, 8)

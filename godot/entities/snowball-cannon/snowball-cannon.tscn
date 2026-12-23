@@ -1,0 +1,129 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://entities/snowball-cannon/snowball-cannon.gd" id="1"]
+
+[sub_resource type="StandardMaterial3D" id="Metal"]
+albedo_color = Color(0.12, 0.26, 0.32, 1)
+metallic = 0.65
+roughness = 0.35
+
+[sub_resource type="StandardMaterial3D" id="Rim"]
+albedo_color = Color(0.65, 0.83, 0.9, 1)
+metallic = 0.7
+roughness = 0.3
+
+[sub_resource type="StandardMaterial3D" id="Bore"]
+albedo_color = Color(0.015, 0.025, 0.035, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Base"]
+albedo_color = Color(0.24, 0.14, 0.08, 1)
+roughness = 0.85
+
+[sub_resource type="BoxMesh" id="StandMesh"]
+size = Vector3(0.7, 0.55, 0.9)
+material = SubResource("Base")
+
+[sub_resource type="BoxShape3D" id="StandShape"]
+size = Vector3(1.0, 1.55, 1.8)
+
+[sub_resource type="CylinderMesh" id="SupportMesh"]
+top_radius = 0.12
+bottom_radius = 0.16
+height = 0.75
+radial_segments = 8
+material = SubResource("Metal")
+
+[sub_resource type="CylinderMesh" id="BarrelMesh"]
+top_radius = 0.29
+bottom_radius = 0.29
+height = 1.3
+radial_segments = 12
+material = SubResource("Metal")
+
+[sub_resource type="CylinderMesh" id="MuzzleRimMesh"]
+top_radius = 0.34
+bottom_radius = 0.34
+height = 0.12
+radial_segments = 12
+material = SubResource("Rim")
+
+[sub_resource type="CylinderMesh" id="BoreMesh"]
+top_radius = 0.235
+bottom_radius = 0.235
+height = 0.02
+radial_segments = 12
+material = SubResource("Bore")
+
+[sub_resource type="CylinderMesh" id="WheelMesh"]
+top_radius = 0.36
+bottom_radius = 0.36
+height = 0.18
+radial_segments = 12
+material = SubResource("Base")
+
+[node name="SnowballCannon" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Body"]
+position = Vector3(0, 0.775, -0.3)
+shape = SubResource("StandShape")
+
+[node name="Stand" type="MeshInstance3D" parent="Body"]
+position = Vector3(0, 0.4, 0)
+mesh = SubResource("StandMesh")
+
+[node name="SupportLeft" type="MeshInstance3D" parent="Body"]
+position = Vector3(-0.3, 0.925, -0.35)
+mesh = SubResource("SupportMesh")
+
+[node name="SupportRight" type="MeshInstance3D" parent="Body"]
+position = Vector3(0.3, 0.925, -0.35)
+mesh = SubResource("SupportMesh")
+
+[node name="Barrel" type="MeshInstance3D" parent="Body"]
+position = Vector3(0, 1.3, -0.4)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("BarrelMesh")
+
+[node name="MuzzleRim" type="MeshInstance3D" parent="Body"]
+position = Vector3(0, 1.3, -1.03)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("MuzzleRimMesh")
+
+[node name="Bore" type="MeshInstance3D" parent="Body"]
+position = Vector3(0, 1.3, -1.1)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("BoreMesh")
+
+[node name="WheelLeft" type="MeshInstance3D" parent="Body"]
+position = Vector3(-0.48, 0.36, 0.15)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("WheelMesh")
+
+[node name="WheelRight" type="MeshInstance3D" parent="Body"]
+position = Vector3(0.48, 0.36, 0.15)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("WheelMesh")
+
+[node name="Muzzle" type="Marker3D" parent="."]
+position = Vector3(0, 1.3, -1.5)
+
+[node name="FireTimer" type="Timer" parent="."]
+wait_time = 5.0
+autostart = true
+process_callback = 0
+
+[node name="Sign" type="Label3D" parent="."]
+position = Vector3(0, 2.2, 0)
+billboard = 1
+font_size = 48
+pixel_size = 0.006
+text = "TEST CANNON
+Every 5 seconds"
+modulate = Color(0.9, 0.98, 1, 1)
+outline_modulate = Color(0.04, 0.12, 0.16, 1)
+
+[connection signal="timeout" from="FireTimer" to="." method="_fire"]
