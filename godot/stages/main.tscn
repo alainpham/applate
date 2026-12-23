@@ -104,7 +104,7 @@ grow_horizontal = 2
 mouse_filter = 2
 color = Color(0.34, 0.66, 0.51, 1)
 
-[node name="Center" type="CenterContainer" parent="." unique_id=495311834]
+[node name="Scroll" type="ScrollContainer" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -116,42 +116,55 @@ offset_bottom = -28.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Content" type="VBoxContainer" parent="Center" unique_id=1068482373]
+[node name="Center" type="CenterContainer" parent="Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Content" type="VBoxContainer" parent="Scroll/Center" unique_id=1068482373]
 custom_minimum_size = Vector2(840, 0)
 layout_mode = 2
-theme_override_constants/separation = 18
+theme_override_constants/separation = 12
 
-[node name="Eyebrow" type="Label" parent="Center/Content" unique_id=698406636]
+[node name="Eyebrow" type="Label" parent="Scroll/Center/Content" unique_id=698406636]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.46, 0.76, 0.63, 1)
 theme_override_font_sizes/font_size = 15
 text = "T H E  P L A Y G R O U N D"
 
-[node name="Title" type="Label" parent="Center/Content" unique_id=399392143]
+[node name="Title" type="Label" parent="Scroll/Center/Content" unique_id=399392143]
 layout_mode = 2
 theme_override_font_sizes/font_size = 48
 text = "Choose a stage"
 
-[node name="Subtitle" type="Label" parent="Center/Content" unique_id=408605371]
+[node name="Subtitle" type="Label" parent="Scroll/Center/Content" unique_id=408605371]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.62, 0.73, 0.76, 1)
 text = "Take a walk, or put your snowball aim to the test."
 
-[node name="Outfit" type="HBoxContainer" parent="Center/Content"]
+[node name="Outfit" type="VBoxContainer" parent="Scroll/Center/Content"]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="CharacterLabel" type="Label" parent="Center/Content/Outfit"]
+[node name="CharacterLabel" type="Label" parent="Scroll/Center/Content/Outfit"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(96, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.76, 0.86, 0.88, 1)
 text = "Character"
 
-[node name="NinjaButton" type="Button" parent="Center/Content/Outfit"]
+[node name="CharacterButtons" type="GridContainer" parent="Scroll/Center/Content/Outfit"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 8
+columns = 4
+
+[node name="NinjaButton" type="Button" parent="Scroll/Center/Content/Outfit/CharacterButtons"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(152, 48)
 layout_mode = 2
+size_flags_horizontal = 3
 mouse_default_cursor_shape = 2
 toggle_mode = true
 button_group = SubResource("OutfitGroup")
@@ -162,11 +175,13 @@ theme_override_styles/hover = SubResource("Card")
 theme_override_styles/hover_pressed = SubResource("OutfitSelected")
 theme_override_styles/focus = SubResource("Focus")
 text = "Ninja"
+metadata/outfit = "ninja"
 
-[node name="ForemanButton" type="Button" parent="Center/Content/Outfit"]
+[node name="ForemanButton" type="Button" parent="Scroll/Center/Content/Outfit/CharacterButtons"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(152, 48)
 layout_mode = 2
+size_flags_horizontal = 3
 mouse_default_cursor_shape = 2
 toggle_mode = true
 button_group = SubResource("OutfitGroup")
@@ -177,47 +192,150 @@ theme_override_styles/hover = SubResource("Card")
 theme_override_styles/hover_pressed = SubResource("OutfitSelected")
 theme_override_styles/focus = SubResource("Focus")
 text = "Foreman"
+metadata/outfit = "foreman"
 
-[node name="Stages" type="HBoxContainer" parent="Center/Content" unique_id=102069594]
+[node name="CapybaraButton" type="Button" parent="Scroll/Center/Content/Outfit/CharacterButtons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(152, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+toggle_mode = true
+button_group = SubResource("OutfitGroup")
+theme_override_colors/font_hover_color = Color(0.65, 0.88, 0.98, 1)
+theme_override_styles/normal = SubResource("Card")
+theme_override_styles/pressed = SubResource("OutfitSelected")
+theme_override_styles/hover = SubResource("Card")
+theme_override_styles/hover_pressed = SubResource("OutfitSelected")
+theme_override_styles/focus = SubResource("Focus")
+text = "Capybara"
+metadata/outfit = "capybara"
+
+[node name="PrincessButton" type="Button" parent="Scroll/Center/Content/Outfit/CharacterButtons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(152, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+toggle_mode = true
+button_group = SubResource("OutfitGroup")
+theme_override_colors/font_hover_color = Color(0.65, 0.88, 0.98, 1)
+theme_override_styles/normal = SubResource("Card")
+theme_override_styles/pressed = SubResource("OutfitSelected")
+theme_override_styles/hover = SubResource("Card")
+theme_override_styles/hover_pressed = SubResource("OutfitSelected")
+theme_override_styles/focus = SubResource("Focus")
+text = "Princess"
+metadata/outfit = "princess"
+
+[node name="CatButton" type="Button" parent="Scroll/Center/Content/Outfit/CharacterButtons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(152, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+toggle_mode = true
+button_group = SubResource("OutfitGroup")
+theme_override_colors/font_hover_color = Color(0.65, 0.88, 0.98, 1)
+theme_override_styles/normal = SubResource("Card")
+theme_override_styles/pressed = SubResource("OutfitSelected")
+theme_override_styles/hover = SubResource("Card")
+theme_override_styles/hover_pressed = SubResource("OutfitSelected")
+theme_override_styles/focus = SubResource("Focus")
+text = "Cat"
+metadata/outfit = "cat"
+
+[node name="KnightButton" type="Button" parent="Scroll/Center/Content/Outfit/CharacterButtons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(152, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+toggle_mode = true
+button_group = SubResource("OutfitGroup")
+theme_override_colors/font_hover_color = Color(0.65, 0.88, 0.98, 1)
+theme_override_styles/normal = SubResource("Card")
+theme_override_styles/pressed = SubResource("OutfitSelected")
+theme_override_styles/hover = SubResource("Card")
+theme_override_styles/hover_pressed = SubResource("OutfitSelected")
+theme_override_styles/focus = SubResource("Focus")
+text = "Knight"
+metadata/outfit = "knight"
+
+[node name="TeddyBearButton" type="Button" parent="Scroll/Center/Content/Outfit/CharacterButtons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(152, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+toggle_mode = true
+button_group = SubResource("OutfitGroup")
+theme_override_colors/font_hover_color = Color(0.65, 0.88, 0.98, 1)
+theme_override_styles/normal = SubResource("Card")
+theme_override_styles/pressed = SubResource("OutfitSelected")
+theme_override_styles/hover = SubResource("Card")
+theme_override_styles/hover_pressed = SubResource("OutfitSelected")
+theme_override_styles/focus = SubResource("Focus")
+text = "Blue Teddy Bear"
+metadata/outfit = "teddy_bear"
+
+[node name="TigerButton" type="Button" parent="Scroll/Center/Content/Outfit/CharacterButtons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(152, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+toggle_mode = true
+button_group = SubResource("OutfitGroup")
+theme_override_colors/font_hover_color = Color(0.65, 0.88, 0.98, 1)
+theme_override_styles/normal = SubResource("Card")
+theme_override_styles/pressed = SubResource("OutfitSelected")
+theme_override_styles/hover = SubResource("Card")
+theme_override_styles/hover_pressed = SubResource("OutfitSelected")
+theme_override_styles/focus = SubResource("Focus")
+text = "Tiger"
+metadata/outfit = "tiger"
+
+[node name="Stages" type="HBoxContainer" parent="Scroll/Center/Content" unique_id=102069594]
 layout_mode = 2
 theme_override_constants/separation = 24
 
-[node name="Courtyard" type="PanelContainer" parent="Center/Content/Stages" unique_id=997741763]
-custom_minimum_size = Vector2(408, 285)
+[node name="Courtyard" type="PanelContainer" parent="Scroll/Center/Content/Stages" unique_id=997741763]
+custom_minimum_size = Vector2(408, 240)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_styles/panel = SubResource("Card")
 
-[node name="Margin" type="MarginContainer" parent="Center/Content/Stages/Courtyard" unique_id=1263988890]
+[node name="Margin" type="MarginContainer" parent="Scroll/Center/Content/Stages/Courtyard" unique_id=1263988890]
 layout_mode = 2
 theme_override_constants/margin_left = 28
 theme_override_constants/margin_top = 26
 theme_override_constants/margin_right = 28
 theme_override_constants/margin_bottom = 26
 
-[node name="Info" type="VBoxContainer" parent="Center/Content/Stages/Courtyard/Margin" unique_id=467138309]
+[node name="Info" type="VBoxContainer" parent="Scroll/Center/Content/Stages/Courtyard/Margin" unique_id=467138309]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="Tag" type="Label" parent="Center/Content/Stages/Courtyard/Margin/Info" unique_id=733439618]
+[node name="Tag" type="Label" parent="Scroll/Center/Content/Stages/Courtyard/Margin/Info" unique_id=733439618]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.52, 0.81, 0.62, 1)
 theme_override_font_sizes/font_size = 14
 text = "01  /  EXPLORE & UNWIND"
 
-[node name="Title" type="Label" parent="Center/Content/Stages/Courtyard/Margin/Info" unique_id=840360639]
+[node name="Title" type="Label" parent="Scroll/Center/Content/Stages/Courtyard/Margin/Info" unique_id=840360639]
 layout_mode = 2
 theme_override_font_sizes/font_size = 30
 text = "Courtyard"
 
-[node name="Description" type="Label" parent="Center/Content/Stages/Courtyard/Margin/Info" unique_id=1504842541]
+[node name="Description" type="Label" parent="Scroll/Center/Content/Stages/Courtyard/Margin/Info" unique_id=1504842541]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_colors/font_color = Color(0.65, 0.76, 0.78, 1)
 text = "Explore a sunny courtyard. Run, walk,
 jump, and find your way around the props."
 
-[node name="CourtyardButton" type="Button" parent="Center/Content/Stages/Courtyard/Margin/Info" unique_id=267209969]
+[node name="CourtyardButton" type="Button" parent="Scroll/Center/Content/Stages/Courtyard/Margin/Info" unique_id=267209969]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 52)
 layout_mode = 2
@@ -228,42 +346,42 @@ theme_override_styles/hover = SubResource("GreenHover")
 theme_override_styles/focus = SubResource("Focus")
 text = "Enter Courtyard"
 
-[node name="SnowRange" type="PanelContainer" parent="Center/Content/Stages" unique_id=1069650655]
-custom_minimum_size = Vector2(408, 285)
+[node name="SnowRange" type="PanelContainer" parent="Scroll/Center/Content/Stages" unique_id=1069650655]
+custom_minimum_size = Vector2(408, 240)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_styles/panel = SubResource("Card")
 
-[node name="Margin" type="MarginContainer" parent="Center/Content/Stages/SnowRange" unique_id=872717193]
+[node name="Margin" type="MarginContainer" parent="Scroll/Center/Content/Stages/SnowRange" unique_id=872717193]
 layout_mode = 2
 theme_override_constants/margin_left = 28
 theme_override_constants/margin_top = 26
 theme_override_constants/margin_right = 28
 theme_override_constants/margin_bottom = 26
 
-[node name="Info" type="VBoxContainer" parent="Center/Content/Stages/SnowRange/Margin" unique_id=1413644386]
+[node name="Info" type="VBoxContainer" parent="Scroll/Center/Content/Stages/SnowRange/Margin" unique_id=1413644386]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="Tag" type="Label" parent="Center/Content/Stages/SnowRange/Margin/Info" unique_id=1166477434]
+[node name="Tag" type="Label" parent="Scroll/Center/Content/Stages/SnowRange/Margin/Info" unique_id=1166477434]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.54, 0.78, 0.93, 1)
 theme_override_font_sizes/font_size = 14
 text = "02  /  AIM & THROW"
 
-[node name="Title" type="Label" parent="Center/Content/Stages/SnowRange/Margin/Info" unique_id=2139091182]
+[node name="Title" type="Label" parent="Scroll/Center/Content/Stages/SnowRange/Margin/Info" unique_id=2139091182]
 layout_mode = 2
 theme_override_font_sizes/font_size = 30
 text = "Snow Range"
 
-[node name="Description" type="Label" parent="Center/Content/Stages/SnowRange/Margin/Info" unique_id=720139134]
+[node name="Description" type="Label" parent="Scroll/Center/Content/Stages/SnowRange/Margin/Info" unique_id=720139134]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_colors/font_color = Color(0.65, 0.76, 0.78, 1)
 text = "Head into the snow. Throw snowballs
 and knock down all eight targets."
 
-[node name="SnowButton" type="Button" parent="Center/Content/Stages/SnowRange/Margin/Info" unique_id=2047997604]
+[node name="SnowButton" type="Button" parent="Scroll/Center/Content/Stages/SnowRange/Margin/Info" unique_id=2047997604]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 52)
 layout_mode = 2
@@ -274,7 +392,7 @@ theme_override_styles/hover = SubResource("BlueHover")
 theme_override_styles/focus = SubResource("Focus")
 text = "Enter Snow Range"
 
-[node name="Status" type="Label" parent="Center/Content" unique_id=261494512]
+[node name="Status" type="Label" parent="Scroll/Center/Content" unique_id=261494512]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.51, 0.65, 0.69, 1)
@@ -282,5 +400,5 @@ theme_override_font_sizes/font_size = 15
 text = "WASD / ZQSD / Arrows to move  ·  Tab to return to this menu"
 horizontal_alignment = 1
 
-[connection signal="pressed" from="Center/Content/Stages/Courtyard/Margin/Info/CourtyardButton" to="." method="_on_courtyard_pressed"]
-[connection signal="pressed" from="Center/Content/Stages/SnowRange/Margin/Info/SnowButton" to="." method="_on_snow_range_pressed"]
+[connection signal="pressed" from="Scroll/Center/Content/Stages/Courtyard/Margin/Info/CourtyardButton" to="." method="_on_courtyard_pressed"]
+[connection signal="pressed" from="Scroll/Center/Content/Stages/SnowRange/Margin/Info/SnowButton" to="." method="_on_snow_range_pressed"]

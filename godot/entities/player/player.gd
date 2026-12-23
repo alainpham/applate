@@ -30,8 +30,7 @@ enum JumpPhase { NONE, TAKEOFF, AIRBORNE, RECOVERY }
 
 @onready var model: Node3D = $Visual
 @onready var snowball_hitboxes := $Visual/Character/Armature/Skeleton3D.find_children("*", "StaticBody3D", true, false)
-@onready var foreman_mesh: MeshInstance3D = $Visual/Character/Armature/Skeleton3D/Character_Foreman
-@onready var ninja_mesh: MeshInstance3D = $Visual/Character/Armature/Skeleton3D/Character_Ninja
+@onready var character_skeleton: Skeleton3D = $Visual/Character/Armature/Skeleton3D
 @onready var helmet_mesh: MeshInstance3D = $Visual/Character/Armature/Skeleton3D/Helmet
 @onready var pivot: Node3D = $CameraPivot
 @onready var spring_arm: SpringArm3D = $CameraPivot/SpringArm3D
@@ -67,10 +66,11 @@ var camera_distance := -1.0
 var camera_return_remaining := 0.0
 
 func _ready() -> void:
-	var is_foreman := PlayerOutfit.get_selected() == PlayerOutfit.FOREMAN
-	foreman_mesh.visible = is_foreman
-	helmet_mesh.visible = is_foreman
-	ninja_mesh.visible = not is_foreman
+	var selected := PlayerOutfit.get_selected()
+	for outfit in PlayerOutfit.MESH_NAMES:
+		var mesh := character_skeleton.get_node(PlayerOutfit.MESH_NAMES[outfit]) as MeshInstance3D
+		mesh.visible = outfit == selected
+	helmet_mesh.visible = selected == PlayerOutfit.FOREMAN
 	spawn_position = global_position
 	touch_movement_yaw = pivot.rotation.y
 	spring_arm.add_excluded_object(get_rid())
