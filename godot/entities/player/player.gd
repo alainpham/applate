@@ -21,6 +21,7 @@ enum JumpPhase { NONE, TAKEOFF, AIRBORNE, RECOVERY }
 
 @export var walk_speed: float = 3.2
 @export var run_speed: float = 5.8
+@export_range(0.1, 10.0, 0.1, "or_greater") var crouch_speed := 1.8
 @export var jump_speed: float = 4.0
 @export_range(0.1, 100.0, 0.1, "or_greater") var throw_speed := 24.0
 @export var acceleration: float = 20.0
@@ -76,7 +77,7 @@ func _ready() -> void:
 	spring_arm.add_excluded_object(get_rid())
 	animation_player = model.find_child("AnimationPlayer", true, false) as AnimationPlayer
 	if animation_player:
-		for clip in ["Idle", "Walk", "Run"]:
+		for clip in ["Idle", "Walk", "Run", "CrouchWalk"]:
 			if animation_player.has_animation(clip):
 				animation_player.get_animation(clip).loop_mode = Animation.LOOP_LINEAR
 		_setup_animation_tree()
@@ -205,7 +206,10 @@ func _physics_process(delta: float) -> void:
 	if is_on_floor() and jump_phase != JumpPhase.TAKEOFF and jump_pressed:
 		_start_jump_animation()
 	var was_on_floor := is_on_floor()
-	_move_horizontal(direction, delta)
+	var crouching := was_on_floor and jump_phase == JumpPhase.NONE and (
+		Input.is_action_pressed("crouch") or touch_controls.crouch_enabled
+	)
+	_move_horizontal(direction, delta, crouching)
 	if is_on_floor() and not was_on_floor:
 		_set_jump_phase(JumpPhase.RECOVERY)
 	elif not is_on_floor() and jump_phase != JumpPhase.AIRBORNE:
@@ -216,10 +220,12 @@ func _physics_process(delta: float) -> void:
 	if animation_tree:
 		var jump_blend: float = animation_tree.get("parameters/Airborne/blend_amount")
 		animation_tree.set("parameters/Airborne/blend_amount", move_toward(jump_blend, 1.0 if jump_animation_active else 0.0, delta / (0.05 if jump_animation_active else 0.12)))
-		_update_movement_animation(horizontal_speed, delta)
+		_update_movement_animation(horizontal_speed, delta, crouching and is_on_floor())
 
-func _move_horizontal(direction: Vector3, delta: float) -> void:
+func _move_horizontal(direction: Vector3, delta: float, crouching := false) -> void:
 	var speed := walk_speed if Input.is_action_pressed("walk") else run_speed
+	if crouching:
+		speed = crouch_speed
 	var horizontal := Vector3(velocity.x, 0.0, velocity.z)
 	# Smooth the speed independently so old sideways velocity cannot delay steering.
 	var target_speed := minf(direction.length(), 1.0) * speed
@@ -229,14 +235,19 @@ func _move_horizontal(direction: Vector3, delta: float) -> void:
 	velocity.z = heading.z * horizontal_speed
 	move_and_slide()
 
-func _update_movement_animation(horizontal_speed: float, delta: float) -> void:
+func _update_movement_animation(horizontal_speed: float, delta: float, crouching := false) -> void:
 	var moving := horizontal_speed > 0.15 and is_on_floor()
 	var blend: float = animation_tree.get("parameters/Movement/blend_amount")
-	animation_tree.set("parameters/Movement/blend_amount", move_toward(blend, 1.0 if moving else 0.0, delta / 0.18))
+	var movement_blend := move_toward(blend, 1.0 if moving else 0.0, delta / 0.18)
+	animation_tree.set("parameters/Movement/blend_amount", movement_blend)
+	animation_tree.set("parameters/CrouchMovement/blend_amount", movement_blend)
+	var crouch_blend: float = animation_tree.get("parameters/Crouch/blend_amount")
+	animation_tree.set("parameters/Crouch/blend_amount", move_toward(crouch_blend, 1.0 if crouching else 0.0, delta / 0.15))
 	var run_blend := clampf((horizontal_speed - walk_speed) / maxf(run_speed - walk_speed, 0.001), 0.0, 1.0)
 	animation_tree.set("parameters/Gait/blend_amount", run_blend)
 	animation_tree.set("parameters/WalkSpeed/scale", clampf(horizontal_speed / walk_speed, 0.7, 1.8))
 	animation_tree.set("parameters/RunSpeed/scale", clampf(horizontal_speed / run_speed, 0.7, 1.8))
+	animation_tree.set("parameters/CrouchSpeed/scale", clampf(horizontal_speed / crouch_speed, 0.6, 1.5))
 
 func is_rolling() -> bool:
 	return roll_direction != Vector3.ZERO
@@ -284,7 +295,7 @@ func respawn() -> void:
 
 func _setup_animation_tree() -> void:
 	var graph := AnimationNodeBlendTree.new()
-	for clip in ["Idle", "Walk", "Run", "Throw", "Roll"]:
+	for clip in ["Idle", "Walk", "Run", "CrouchIdle", "CrouchWalk", "Throw", "Roll"]:
 		var node := AnimationNodeAnimation.new()
 		node.animation = clip
 		graph.add_node(clip, node)
@@ -299,6 +310,14 @@ func _setup_animation_tree() -> void:
 	graph.add_node("Movement", AnimationNodeBlend2.new())
 	graph.connect_node("Movement", 0, "Idle")
 	graph.connect_node("Movement", 1, "Gait")
+	graph.add_node("CrouchSpeed", AnimationNodeTimeScale.new())
+	graph.connect_node("CrouchSpeed", 0, "CrouchWalk")
+	graph.add_node("CrouchMovement", AnimationNodeBlend2.new())
+	graph.connect_node("CrouchMovement", 0, "CrouchIdle")
+	graph.connect_node("CrouchMovement", 1, "CrouchSpeed")
+	graph.add_node("Crouch", AnimationNodeBlend2.new())
+	graph.connect_node("Crouch", 0, "Movement")
+	graph.connect_node("Crouch", 1, "CrouchMovement")
 	var jump_states := AnimationNodeStateMachine.new()
 	for clip in ["JumpStart", "JumpAir", "JumpLand"]:
 		var node := AnimationNodeAnimation.new()
@@ -314,7 +333,7 @@ func _setup_animation_tree() -> void:
 	jump_land_duration = animation_player.get_animation("JumpLand").length
 	graph.add_node("Jump", jump_states)
 	graph.add_node("Airborne", AnimationNodeBlend2.new())
-	graph.connect_node("Airborne", 0, "Movement")
+	graph.connect_node("Airborne", 0, "Crouch")
 	graph.connect_node("Airborne", 1, "Jump")
 	var throw_layer := AnimationNodeOneShot.new()
 	throw_layer.fadein_time = 0.06

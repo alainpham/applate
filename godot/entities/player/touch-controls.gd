@@ -7,7 +7,7 @@ signal jump_requested
 signal roll_requested
 signal throw_requested
 
-enum Gesture { NONE, MOVE, LOOK, JUMP, ROLL, THROW }
+enum Gesture { NONE, MOVE, LOOK, JUMP, ROLL, CROUCH, THROW }
 
 const STICK_RADIUS := 66.0
 const ACTION_RADIUS := 48.0
@@ -18,6 +18,7 @@ const BACKGROUND := Color(0.04, 0.1, 0.16, 0.68)
 const PRESSED := Color(0.26, 0.49, 0.68, 0.94)
 
 var movement := Vector2.ZERO
+var crouch_enabled := false
 var _stick_origin := Vector2.ZERO
 var _touches: Dictionary[int, Gesture] = {}
 var _aim_positions: Dictionary[int, Vector2] = {}
@@ -57,6 +58,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			jump_requested.emit()
 		Gesture.ROLL:
 			roll_requested.emit()
+		Gesture.CROUCH:
+			crouch_enabled = not crouch_enabled
 	if gesture == Gesture.THROW:
 		throw_aim_changed.emit(true)
 	queue_redraw()
@@ -110,6 +113,8 @@ func _gesture_at(point: Vector2) -> Gesture:
 		return Gesture.JUMP
 	if point.distance_to(_roll_center()) <= ACTION_RADIUS * scale:
 		return Gesture.ROLL
+	if point.distance_to(_crouch_center()) <= ACTION_RADIUS * scale:
+		return Gesture.CROUCH
 	if point.x >= size.x * 0.5:
 		return Gesture.LOOK
 	if point.y >= size.y * 0.5:
@@ -128,6 +133,9 @@ func _jump_center() -> Vector2:
 func _roll_center() -> Vector2:
 	return size - Vector2(242.0, 106.0) * _layout_scale()
 
+func _crouch_center() -> Vector2:
+	return size - Vector2(242.0, 244.0) * _layout_scale()
+
 func _draw() -> void:
 	var scale := _layout_scale()
 	var moving := Gesture.MOVE in _touches.values()
@@ -141,6 +149,7 @@ func _draw() -> void:
 		_draw_label("Move", stick_center, roundi(23.0 * scale))
 	_draw_button("Roll", _roll_center(), ACTION_RADIUS * scale, Gesture.ROLL in _touches.values())
 	_draw_button("Jump", _jump_center(), ACTION_RADIUS * scale, Gesture.JUMP in _touches.values())
+	_draw_button("Stand" if crouch_enabled else "Crouch", _crouch_center(), ACTION_RADIUS * scale, crouch_enabled)
 	_draw_button("Throw", _throw_center(), THROW_RADIUS * scale, aiming)
 
 func _draw_button(label: String, center: Vector2, radius: float, pressed: bool) -> void:

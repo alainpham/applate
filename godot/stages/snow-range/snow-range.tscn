@@ -691,7 +691,8 @@ theme_override_font_sizes/font_size = 15
 text = "Left click  ·  Throw snowball
 Mouse  ·  Aim     Wheel  ·  Zoom
 WASD / ZQSD / Arrows  ·  Move
-Shift  ·  Walk     Space  ·  Jump     C  ·  Roll
+Shift  ·  Walk     Ctrl  ·  Crouch
+Space  ·  Jump     C  ·  Roll
 T  ·  Reset targets     R  ·  Reset player
 Esc  ·  Release mouse     Click  ·  Resume"
 
