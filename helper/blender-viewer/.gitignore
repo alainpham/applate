@@ -1,0 +1,5 @@
+node_modules/
+.npm-cache/
+target/
+# Generated Blender export artifacts (written by scripts/export_blender.py)
+public/models/
